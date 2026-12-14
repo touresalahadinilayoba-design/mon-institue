@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tawhid – Institut islamique en ligne</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1b5e3b">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f3ea;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#1b5e3b,#0f3d27);color:#fff;text-align:center;padding:22px 14px 26px}
+header .bar{display:flex;justify-content:space-between;max-width:900px;margin:0 auto 10px}
+header a{color:#f0d58a;text-decoration:none;font-weight:600}
+h1{margin:6px 0;font:700 2.2rem Amiri,serif}
+header p{margin:0;opacity:.9}
+nav{max-width:900px;margin:14px auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a{background:#fff;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:4px 12px;font-size:.85rem;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:0 12px 30px}
+section{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1b5e3b;color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:1.05rem}
+h2 span{background:#c9a24b;color:#1b5e3b;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:700}
+h2 b{font:700 1.4rem Amiri,serif;margin-inline-start:auto}
+h2 i{font-style:normal}
+article{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.ar{font:400 1.3rem/2 Amiri,serif;margin:0 0 4px;color:#0f3d27}
+.fr{margin:0 0 10px}
+.ex{border-top:1px dashed #c9a24b;padding-top:10px;margin-top:10px}
+.v{font:400 1.9rem/2.3 Amiri,serif;text-align:center;background:#fbf8ee;border-radius:10px;padding:6px 10px}
+.v small{font-size:.9rem;color:#777}
+mark{background:none;color:#b8860b;font-weight:700;border-bottom:2px solid #c9a24b}
+.n{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem;margin:6px 0}
+.n span:first-child{font:400 1.1rem Amiri,serif}
+audio{width:100%;margin-top:4px}
+footer{text-align:center;font-size:.85rem;color:#666;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><a href="index.html">🏠 Accueil</a><a href="javascript:history.back()">↩ Retour</a></div>
+ <h1>علم التوحيد · Tawhid</h1>
+ <p>Cours complet sur le tawhid : lis, écoute les textes et les versets, puis fais les exercices et les tests.</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Versets récités par Cheikh Mahmoud Khalil Al-Husary (everyayah.com) · lecture des textes par la voix de ton appareil (arabe et français)</footer>
+<style>
+article h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.tb button{background:#fbf8ee;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:5px 12px;cursor:pointer}
+.qz,.ex2{background:#fff;border:2px solid #c9a24b;border-radius:12px;padding:14px 16px;margin-top:14px}
+.qz{margin-bottom:12px}.ex2{background:#fbf8ee}
+.qz h3,.ex2 h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.qz fieldset{border:0;border-bottom:1px dashed #c9a24b;margin:0 0 10px;padding:0 0 8px}
+.qz legend{font-weight:600;padding:0 0 4px}
+.qz label{display:block;padding:3px 8px;border-radius:8px;cursor:pointer}
+.qz label.ok,.ex2 .ok{background:#d9f2e1}.qz label.ko,.ex2 .ko{background:#fbd9d9}
+.qz .why{font-size:.88rem;color:#555;margin:4px 0 0}
+.ex2 .it{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;margin-bottom:6px}
+.ex2 select{padding:5px;border-radius:8px;border:1px solid #c9a24b}
+.qz button,.ex2 button{background:#1b5e3b;color:#fff;border:0;border-radius:20px;padding:7px 16px;margin:6px 6px 0 0;cursor:pointer}
+.qz button.alt,.ex2 button.alt{background:#c9a24b;color:#1b5e3b}
+.sc{font-weight:700;margin-top:8px}
+</style>
+<script>
+const A=(s,a)=>`https://everyayah.com/data/Husary_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const VF=["Vrai","Faux"];
+// chapitre : [titre ar, titre fr, leçons, test]
+// leçon : [titre fr, titre ar, texte ar, texte fr, versets [s,a,texte], exercice [consigne, options, [[énoncé, réponse]]]]
+// test : [question, options, index bonne réponse, explication]
+const C=[
+["مدخل إلى علم التوحيد","Introduction au tawhid",[
+["Définition du tawhid","تعريف التوحيد","التوحيد هو إفراد الله تعالى وحده بالعبادة، واعتقاد أنه الربّ الخالق المتصرّف في الكون، وأنّ له الأسماء الحسنى والصفات العليا.","Le tawhid est l'affirmation de l'unicité d'Allah : Lui seul est adoré, Lui seul est le Seigneur, Créateur et Maître de l'univers, et à Lui appartiennent les plus beaux noms et les attributs les plus élevés. Le mot vient de « wahhada » : rendre une chose unique.",
+ [[112,1,"قُلْ هُوَ ٱللَّهُ أَحَدٌ"]],
+ ["Vrai ou faux ?",VF,[["Le tawhid consiste à adorer Allah seul.","Vrai"],["Le tawhid signifie croire en plusieurs divinités.","Faux"],["Le mot tawhid vient de l'idée de « rendre unique ».","Vrai"]]]],
+["But de la création et message des prophètes","الغاية من الخلق ودعوة الرسل","خلق الله الجنّ والإنس لعبادته وحده، وأرسل جميع الرسل بدعوة واحدة: أن اعبدوا الله ولا تشركوا به شيئًا.","Allah a créé les hommes et les djinns pour L'adorer. Tous les prophètes, de Nūḥ (Noé) à Muḥammad ﷺ, ont appelé à la même chose : adorer Allah seul et délaisser tout autre objet d'adoration.",
+ [[51,56,"وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ"],[21,25,"وَمَآ أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ إِلَّا نُوحِىٓ إِلَيْهِ أَنَّهُۥ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدُونِ"]],
+ ["Vrai ou faux ?",VF,[["Tous les prophètes ont appelé au tawhid.","Vrai"],["Les hommes ont été créés pour accumuler des richesses.","Faux"],["Le message des prophètes diffère sur le tawhid.","Faux"]]]]
+],[
+["Quel est le sens du mot tawhid ?",["Affirmer l'unicité d'Allah","Prier cinq fois par jour","Jeûner le Ramadan"],0,"Tawhid = affirmer qu'Allah est Unique."],
+["Pourquoi Allah a-t-Il créé les hommes et les djinns ?",["Pour L'adorer","Pour le commerce","Pour voyager"],0,"Sourate 51, verset 56."],
+["Quel est le thème de la sourate Al-Ikhlāṣ ?",["Le jeûne","L'unicité d'Allah","L'héritage"],1,"« Dis : Il est Allah, Unique. »"],
+["Quel est l'appel commun de tous les prophètes ?",["Adorer Allah seul","Construire des villes","Faire la guerre"],0,"Sourate 21, verset 25."]]],
+["أقسام التوحيد","Les trois catégories du tawhid",[
+["Tawhid ar-rubūbiyya (la seigneurie)","توحيد الربوبية","توحيد الربوبية: اعتقاد أن الله وحده هو الخالق الرازق المدبّر المحيي المميت، لا شريك له في ملكه.","Le tawhid ar-rubūbiyya : croire qu'Allah seul est le Créateur, Celui qui pourvoit, gère toute chose, donne la vie et la mort. Il n'a pas d'associé dans Sa seigneurie.",
+ [[1,2,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"],[39,62,"ٱللَّهُ خَٰلِقُ كُلِّ شَىْءٍ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ وَكِيلٌ"]],
+ ["Vrai ou faux ?",VF,[["Allah seul est le Créateur.","Vrai"],["Quelqu'un d'autre qu'Allah peut donner la vie par lui-même.","Faux"],["Ce tawhid concerne la gestion de l'univers par Allah seul.","Vrai"]]]],
+["Tawhid al-ulūhiyya (l'adoration)","توحيد الألوهية (العبادة)","توحيد الألوهية: إفراد الله وحده بجميع أنواع العبادة، كالدعاء والصلاة والذبح والنذر والتوكّل والخوف والرجاء.","Le tawhid al-ulūhiyya (de l'adoration) : consacrer à Allah seul toutes les formes d'adoration : invocation, prière, sacrifice, vœu, confiance en Lui, crainte et espoir. C'est le tawhid pour lequel les messagers ont été envoyés.",
+ [[1,5,"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"]],
+ ["Conforme ou contraire au tawhid ?",["Conforme au tawhid","Contraire au tawhid"],[["Adresser sa prière uniquement à Allah.","Conforme au tawhid"],["Invoquer un défunt pour qu'il exauce un souhait.","Contraire au tawhid"],["S'en remettre à Allah (tawakkul).","Conforme au tawhid"]]]],
+["Tawhid al-asmā' wa ṣ-ṣifāt (noms et attributs)","توحيد الأسماء والصفات","توحيد الأسماء والصفات: إثبات ما أثبته الله لنفسه من الأسماء والصفات كما يليق بجلاله، من غير تحريف ولا تعطيل ولا تكييف ولا تمثيل.","Tawhid al-asmā' wa ṣ-ṣifāt : affirmer les noms et attributs qu'Allah S'est attribués, comme il convient à Sa majesté, sans déformation (taḥrīf), sans négation (taʿṭīl), sans demander « comment » (takyīf) et sans comparaison (tamthīl).",
+ [[42,11,"لَيْسَ كَمِثْلِهِۦ شَىْءٌ ۖ وَهُوَ ٱلسَّمِيعُ ٱلْبَصِيرُ"],[7,180,"وَلِلَّهِ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ فَٱدْعُوهُ بِهَا"]],
+ ["Quelle erreur est décrite ?",["Taḥrīf","Taʿṭīl","Takyīf","Tamthīl"],[["Déformer le sens d'un attribut d'Allah.","Taḥrīf"],["Nier un attribut qu'Allah S'est donné.","Taʿṭīl"],["Décrire la manière dont est un attribut d'Allah.","Takyīf"],["Dire qu'Allah ressemble à Sa création.","Tamthīl"]]]]
+],[
+["Combien y a-t-il de catégories de tawhid ?",["2","3","5"],1,"Rubūbiyya, ulūhiyya, asmā' wa ṣifāt."],
+["Quelle catégorie consiste à croire qu'Allah seul est Créateur ?",["Rubūbiyya","Ulūhiyya","Asmā' wa ṣifāt"],0,"C'est le tawhid de la seigneurie."],
+["Quelle catégorie consiste à adorer Allah seul ?",["Rubūbiyya","Ulūhiyya","Asmā' wa ṣifāt"],1,"C'est le tawhid de l'adoration."],
+["Que dit le verset 42:11 ?",["Rien ne Lui est semblable","Il ressemble à Sa création","Il n'a pas d'attributs"],0,"« Il n'y a rien qui Lui ressemble. »"]]],
+["الشرك","Le shirk (association)",[
+["Définition et gravité du shirk","تعريف الشرك وخطره","الشرك هو صرف شيء من العبادة لغير الله، أو اعتقاد شريك لله في ربوبيته أو ألوهيته. وهو أعظم الذنوب، ولا يغفره الله لمن مات عليه.","Le shirk consiste à détourner une part de l'adoration vers un autre qu'Allah, ou à croire qu'Il a un associé. C'est le plus grand péché : Allah ne pardonne pas à celui qui meurt en le commettant sans repentir, tout en pardonnant le reste à qui Il veut.",
+ [[31,13,"إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌ"],[4,48,"إِنَّ ٱللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِۦ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَآءُ"]],
+ ["Vrai ou faux ?",VF,[["Le shirk est le plus grand péché.","Vrai"],["Allah pardonne le shirk à celui qui meurt dessus sans repentir.","Faux"],["Prier un autre qu'Allah est du shirk.","Vrai"]]]],
+["Les types de shirk","أنواع الشرك","الشرك نوعان: أكبر يُخرج من الملّة كدعاء غير الله، وأصغر لا يُخرج من الملّة كالرياء.","Il existe deux types : le shirk majeur, qui fait sortir de l'islam (ex. invoquer un autre qu'Allah) ; et le shirk mineur, qui n'en fait pas sortir mais reste très grave (ex. l'ostentation, ar-riyā', ou jurer par un autre qu'Allah).",
+ [],
+ ["Majeur ou mineur ?",["Shirk majeur","Shirk mineur"],[["Invoquer un autre qu'Allah.","Shirk majeur"],["L'ostentation (riyā') dans l'adoration.","Shirk mineur"],["Adorer une idole.","Shirk majeur"]]]]
+],[
+["Que signifie le shirk ?",["Détourner l'adoration vers un autre qu'Allah","Oublier une prière","Retarder le jeûne"],0,"C'est associer à Allah dans l'adoration."],
+["Combien y a-t-il de types de shirk ?",["2","3","4"],0,"Majeur et mineur."],
+["Quel est un exemple de shirk mineur ?",["L'ostentation (riyā')","Adorer une idole","Invoquer les morts"],0,"Les deux autres sont du shirk majeur."],
+["Que dit le verset 31:13 ?",["Le shirk est une grande injustice","Le shirk est permis","Le shirk est léger"],0,"« Le shirk est une injustice énorme. »"]]],
+["أركان الإيمان","Les piliers de la foi",[
+["Les six piliers de la foi","أركان الإيمان الستة","أركان الإيمان ستة: الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والإيمان بالقدر خيره وشرّه.","Les six piliers de la foi : croire en Allah, en Ses anges, en Ses livres, en Ses messagers, au Jour dernier et au destin (qadar), bon ou mauvais.",
+ [[2,285,"ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ"]],
+ ["Vrai ou faux ?",VF,[["Il y a six piliers de la foi.","Vrai"],["Croire au destin ne fait pas partie des piliers.","Faux"],["Croire aux anges fait partie des piliers.","Vrai"]]]],
+["La foi au destin (qadar)","الإيمان بالقدر","الإيمان بالقدر له أربع مراتب: العلم، والكتابة، والمشيئة، والخلق.","La foi au destin comprend quatre degrés : la science d'Allah, l'écriture (dans la Tablette préservée), Sa volonté, et la création de toute chose.",
+ [[54,49,"إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍ"]],
+ ["Quel degré du destin ?",["Science","Écriture","Volonté","Création"],[["Allah sait tout ce qui sera.","Science"],["Tout est consigné dans la Tablette préservée.","Écriture"],["Rien n'arrive sans la volonté d'Allah.","Volonté"],["Allah crée les actes et les créatures.","Création"]]]]
+],[
+["Combien y a-t-il de piliers de la foi ?",["5","6","7"],1,"Six piliers."],
+["Lequel n'est pas un pilier de la foi ?",["Le Jour dernier","Le destin","Le pèlerinage"],2,"Le pèlerinage est un pilier de l'islam."],
+["Combien y a-t-il de degrés dans la foi au destin ?",["3","4","5"],1,"Science, écriture, volonté, création."],
+["Que dit le verset 54:49 ?",["Tout a été créé avec une mesure décrétée","Le destin n'existe pas","L'homme crée tout seul"],0,"« Nous avons créé toute chose avec mesure. »"]]],
+["كلمة التوحيد","La profession de foi",[
+["Le sens de lā ilāha illā Allāh","معنى لا إله إلا الله","معنى لا إله إلا الله: لا معبود بحقّ إلا الله. وفيها نفي للألوهية عن غيره وإثباتها لله وحده.","Le sens de lā ilāha illā Allāh : il n'y a aucune divinité digne d'adoration en dehors d'Allah. Cette parole contient une négation (de toute divinité autre) puis une affirmation (Allah seul).",
+ [[20,8,"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ"]],
+ ["Négation ou affirmation ?",["Négation (nafy)","Affirmation (ithbāt)"],[["« Lā ilāha » : il n'y a aucune divinité.","Négation (nafy)"],["« Illā Allāh » : sauf Allah.","Affirmation (ithbāt)"]]]]
+],[
+["Que signifie lā ilāha illā Allāh ?",["Nul n'est digne d'adoration sauf Allah","Allah est grand","Allah pardonne"],0,"C'est le sens de la profession de foi."],
+["Quelle partie est la négation ?",["Lā ilāha","Illā Allāh"],0,"Elle nie toute divinité autre."],
+["Quelle partie est l'affirmation ?",["Lā ilāha","Illā Allāh"],1,"Elle affirme qu'Allah seul est adoré."],
+["Cette parole est…",["Le fondement de l'islam","Une invocation facultative","Un pilier du pèlerinage"],0,"Elle est le fondement de la religion."]]]
+];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=(k,v)=>{try{const o=+localStorage.getItem(k)||0;if(v>o)localStorage.setItem(k,v);return Math.max(o,v)}catch(e){return v}};
+const msg=p=>p==100?"🌟 Excellent, ma cha Allah !":p>=60?"👍 Bien, relis les leçons ratées.":"📖 Relis les leçons puis recommence.";
+function quiz(box,Q,key){
+ const qs=sh(Q);
+ box.innerHTML='<h3>📝 Test de connaissances du chapitre</h3>'+qs.map((q,k)=>`<fieldset><legend>${k+1}. ${q[0]}</legend>`+
+  sh(q[1].map((t,x)=>[t,x==q[2]])).map(o=>`<label><input type="radio" name="${key}_${k}" data-ok="${o[1]?1:0}"> ${o[0]}</label>`).join('')+'<p class="why" hidden>'+q[3]+'</p></fieldset>').join('')+
+  '<button class="go">Corriger</button><button class="alt rs">🔄 Recommencer</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0,u=0;
+  box.querySelectorAll('fieldset').forEach(f=>{const c=f.querySelector('input:checked');
+   f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ko'));
+   if(!c)u++;else if(c.dataset.ok=='1'){s++;c.parentNode.classList.add('ok')}else c.parentNode.classList.add('ko');
+   f.querySelector('[data-ok="1"]').parentNode.classList.add('ok');f.querySelector('.why').hidden=false});
+  const p=Math.round(s/qs.length*100),b=best(key,p);
+  box.querySelector('.sc').innerHTML=`Résultat : ${s} / ${qs.length} (${p} %) — ${msg(p)}${u?` (${u} sans réponse)`:''}<br><small>Meilleur score : ${b} %</small>`};
+ box.querySelector('.rs').onclick=()=>quiz(box,Q,key);
+}
+function exo(box,E){
+ const [t,o,it]=E,items=sh(it);
+ box.innerHTML=`<h3>✍️ Exercice de la leçon</h3><p>${t}</p>`+items.map(x=>`<div class="it" data-a="${x[1]}"><span>${x[0]}</span><select><option value="">— choisir —</option>${o.map(v=>`<option>${v}</option>`).join('')}</select></div>`).join('')+
+  '<button class="go">Corriger</button><button class="alt rs">🔄 Recommencer</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0;
+  box.querySelectorAll('.it').forEach(d=>{const v=d.querySelector('select').value;d.classList.remove('ok','ko');d.querySelector('em')?.remove();
+   if(v==d.dataset.a){s++;d.classList.add('ok')}else{d.classList.add('ko');d.insertAdjacentHTML('beforeend',`<em>Réponse : ${d.dataset.a}</em>`)}});
+  const p=Math.round(s/items.length*100);
+  box.querySelector('.sc').textContent=`Résultat : ${s} / ${items.length} (${p} %) — ${msg(p)}`};
+ box.querySelector('.rs').onclick=()=>exo(box,E);
+}
+let nav='',out='';
+C.forEach((c,i)=>{
+ nav+=`<a href="#c${i}">${i+1}. ${c[1]}</a>`;
+ out+=`<section id="c${i}"><h2><span>${i+1}</span><i>${c[1]}</i><b dir="rtl">${c[0]}</b></h2>`;
+ c[2].forEach((l,j)=>{
+  out+=`<article><h3>${i+1}.${j+1} ${l[0]} · <span dir="rtl">${l[1]}</span></h3><p class="ar" dir="rtl">${l[2]}</p><p class="fr">${l[3]}</p>`+
+  `<div class="tb"><button class="tts" data-c="${i}" data-l="${j}" data-k="ar">🔊 Écouter en arabe</button><button class="tts" data-c="${i}" data-l="${j}" data-k="fr">🔊 Écouter en français</button></div>`;
+  l[4].forEach(v=>{out+=`<div class="ex"><div class="v" dir="rtl">${v[2]} <small>﴿${v[0]}:${v[1]}﴾</small></div><audio controls preload="none" src="${A(v[0],v[1])}"></audio></div>`});
+  out+=`<div class="ex2" data-c="${i}" data-l="${j}"></div></article>`;
+ });
+ out+=`<div class="qz" data-c="${i}"></div></section>`;
+});
+document.getElementById('nav').innerHTML=nav;
+document.getElementById('app').innerHTML=out;
+document.querySelectorAll('.ex2').forEach(b=>exo(b,C[b.dataset.c][2][b.dataset.l][5]));
+document.querySelectorAll('.qz').forEach(b=>quiz(b,C[b.dataset.c][3],'tw'+b.dataset.c));
+if(!('speechSynthesis' in window))document.querySelectorAll('.tb').forEach(t=>t.remove());
+document.addEventListener('click',e=>{const b=e.target.closest('.tts');if(!b)return;
+ const l=C[b.dataset.c][2][b.dataset.l],ar=b.dataset.k=='ar',u=new SpeechSynthesisUtterance(ar?l[2]:l[3]);
+ u.lang=ar?'ar-SA':'fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});
+</script>
+</body>
+</html>

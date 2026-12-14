@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement Wave – Institut islamique en ligne</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1b5e3b">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f3ea;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#1b5e3b,#0f3d27);color:#fff;text-align:center;padding:20px 14px}
+header .bar{display:flex;justify-content:space-between;max-width:560px;margin:0 auto 8px}
+header a,header button{color:#f0d58a;text-decoration:none;font-weight:600;background:none;border:0;font-size:1rem;cursor:pointer}
+h1{margin:4px 0;font-size:1.5rem}
+main{max-width:560px;margin:18px auto;padding:0 14px 40px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0002}
+h2{margin:0 0 10px;font-size:1.05rem;color:#1b5e3b}
+.offres{display:grid;gap:8px;margin-bottom:14px}
+.offre{display:flex;justify-content:space-between;gap:10px;align-items:center;border:2px solid #d9d2bd;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fbf8ee}
+.offre.on{border-color:#1b5e3b;background:#e6f3ea}
+.offre b{white-space:nowrap}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;padding:11px;font-size:1.1rem;border:2px solid #d9d2bd;border-radius:10px}
+.total{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;padding:12px;background:#fbf8ee;border-radius:10px;font-size:1.1rem}
+.total b{font-size:1.5rem;color:#1b5e3b}
+.pay{display:block;width:100%;text-align:center;background:#1db4e8;color:#fff;font-weight:700;font-size:1.15rem;padding:14px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.pay[aria-disabled=true]{background:#b8c4c9;pointer-events:none}
+.note{font-size:.85rem;color:#666;margin-top:12px}
+.qr{margin-top:18px;padding-top:14px;border-top:1px dashed #d9d2bd;text-align:center}
+.qr img{width:210px;max-width:70%;height:auto;border:3px solid #1db4e8;border-radius:12px;background:#fff}
+.qr p{margin:8px 0 0;font-size:.9rem;color:#444}
+.wa{display:none;margin-top:12px;text-align:center}
+.wa a{color:#1b5e3b;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><a href="index.html" id="home"></a><button id="lg"></button></div>
+ <h1 id="t"></h1>
+</header>
+<main>
+ <div class="card">
+  <h2 id="h2"></h2>
+  <div class="offres" id="offres"></div>
+  <label for="m" id="lm"></label>
+  <input id="m" type="number" min="100" step="50" inputmode="numeric" placeholder="5000" value="10000" readonly>
+  <div class="total"><span id="lt"></span><b id="tot">0 FCFA</b></div>
+  <a class="pay" id="pay" aria-disabled="true" href="#"></a>
+  <div class="wa" id="wa"></div>
+  <div class="qr"><h2 id="hq"></h2><img alt="QR Wave" src="data:image/png;base64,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"><p id="qn"></p></div>
+  <p class="note" id="note"></p>
+ </div>
+</main>
+<script>
+/* ===== À MODIFIER PAR L'ENSEIGNANT ===== */
+// 1) Ton identifiant marchand Wave Business (ex. "M_sn_AbC123dEf4"), visible dans ton lien de paiement Wave Business
+const WAVE_ID = "M_sn_Akm1cBbzJKQu";
+// 2) Tes offres avec leur prix en FCFA (laisse la liste vide [] pour que le client saisisse librement le montant)
+// prix:0 = montant libre (le client choisit ce qu'il paie)
+const OFFRES = [
+  {fr:"Une seule matière", ar:"مادة واحدة", prix:10000},
+  {fr:"Plusieurs matières (montant libre)", ar:"عدّة مواد (مبلغ حر)", prix:0},
+];
+// 3) Ton numéro WhatsApp pour recevoir la capture du paiement (format international sans +, ex. "221771234567"), ou "" pour masquer
+const WHATSAPP = "221762288602";
+/* ======================================= */
+const L={
+ fr:{home:"🏠 Accueil",lg:"العربية",t:"Paiement par Wave",h2:"Choisis ton offre ou saisis le montant",lm:"Montant à payer (FCFA)",lt:"Total à payer",
+  pay:"Payer avec Wave",off:"Paiement bientôt disponible",
+  note:"Le bouton ouvre ton application Wave avec le montant déjà rempli. Vérifie le montant puis confirme dans Wave.",
+  wa:"Après le paiement, envoie la capture d'écran sur WhatsApp",
+  qh:"Ou scanne ce code QR avec Wave",qn:"Après le scan, saisis ce montant dans Wave : ",qn0:"Après le scan, saisis le montant dans Wave.",libre:"Libre"},
+ ar:{home:"🏠 الرئيسية",lg:"Français",t:"الدفع عبر وايف",h2:"اختر العرض أو اكتب المبلغ",lm:"المبلغ المطلوب (فرنك CFA)",lt:"المبلغ الإجمالي",
+  pay:"الدفع عبر وايف",off:"الدفع سيكون متاحًا قريبًا",
+  note:"يفتح الزر تطبيق وايف والمبلغ مكتوب مسبقًا. تأكد من المبلغ ثم أكّد الدفع في وايف.",
+  wa:"بعد الدفع، أرسل صورة الإيصال عبر واتساب",
+  qh:"أو امسح رمز QR عبر وايف",qn:"بعد المسح، اكتب هذا المبلغ في وايف: ",qn0:"بعد المسح، اكتب المبلغ في وايف.",libre:"حر"}
+};
+let lang=(()=>{try{return localStorage.getItem('lang')==='ar'?'ar':'fr'}catch(e){return 'fr'}})();
+let sel=0;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString(lang=='ar'?'ar-EG':'fr-FR')+(lang=='ar'?' فرنك':' FCFA');
+function amount(){const v=Math.floor(+$('m').value);return v>=100?v:0}
+function link(a){return `https://pay.wave.com/m/${encodeURIComponent(WAVE_ID)}/c/sn/?amount=${a}`}
+function render(){
+ const s=L[lang];document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
+ $('home').textContent=s.home;$('lg').textContent=s.lg;$('t').textContent=s.t;$('h2').textContent=s.h2;$('lm').textContent=s.lm;$('lt').textContent=s.lt;$('note').textContent=s.note;
+ const offres=OFFRES;
+ $('offres').innerHTML=offres.map((o,i)=>`<div class="offre${sel===i?' on':''}" data-i="${i}"><span>${lang=='ar'?o.ar:o.fr}</span><b>${o.prix>0?fmt(o.prix):s.libre}</b></div>`).join('');
+ $('m').readOnly=sel!==null&&OFFRES[sel].prix>0;$('hq').textContent=s.qh;
+ const a=amount();$('tot').textContent=fmt(a);$('qn').textContent=a>0?s.qn+fmt(a):s.qn0;
+ const ready=a>0&&WAVE_ID&&!/COLLE_ICI|XXXX/.test(WAVE_ID);
+ const p=$('pay');p.setAttribute('aria-disabled',ready?'false':'true');
+ p.href=ready?link(a):'#';p.textContent=(WAVE_ID&&!/COLLE_ICI|XXXX/.test(WAVE_ID))?s.pay:s.off;
+ if(WHATSAPP){$('wa').style.display='block';$('wa').innerHTML=`<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">💬 ${s.wa}</a>`}
+}
+$('offres').onclick=e=>{const d=e.target.closest('.offre');if(!d)return;sel=+d.dataset.i;const pr=OFFRES[sel].prix;$('m').value=pr>0?pr:'';render();if(!pr)$('m').focus()};
+$('m').oninput=()=>{render()};
+$('lg').onclick=()=>{lang=lang=='fr'?'ar':'fr';try{localStorage.setItem('lang',lang)}catch(e){}render()};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahw – Institut islamique en ligne</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1b5e3b">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f3ea;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#1b5e3b,#0f3d27);color:#fff;text-align:center;padding:22px 14px 26px}
+header .bar{display:flex;justify-content:space-between;max-width:900px;margin:0 auto 10px}
+header a{color:#f0d58a;text-decoration:none;font-weight:600}
+h1{margin:6px 0;font:700 2.2rem Amiri,serif}
+header p{margin:0;opacity:.9}
+nav{max-width:900px;margin:14px auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a{background:#fff;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:4px 12px;font-size:.85rem;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:0 12px 30px}
+section{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1b5e3b;color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:1.05rem}
+h2 span{background:#c9a24b;color:#1b5e3b;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:700}
+h2 b{font:700 1.4rem Amiri,serif;margin-inline-start:auto}
+h2 i{font-style:normal}
+article{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.ar{font:400 1.3rem/2 Amiri,serif;margin:0 0 4px;color:#0f3d27}
+.fr{margin:0 0 10px}
+.ex{border-top:1px dashed #c9a24b;padding-top:10px;margin-top:10px}
+.v{font:400 1.9rem/2.3 Amiri,serif;text-align:center;background:#fbf8ee;border-radius:10px;padding:6px 10px}
+.v small{font-size:.9rem;color:#777}
+mark{background:none;color:#b8860b;font-weight:700;border-bottom:2px solid #c9a24b}
+.n{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem;margin:6px 0}
+.n span:first-child{font:400 1.1rem Amiri,serif}
+audio{width:100%;margin-top:4px}
+footer{text-align:center;font-size:.85rem;color:#666;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><a href="index.html">🏠 Accueil</a><a href="javascript:history.back()">↩ Retour</a></div>
+ <h1>النحو · Nahw (grammaire arabe)</h1>
+ <p>Cours de nahw et de vocabulaire : lis, écoute les textes et les versets, puis fais les exercices et les tests.</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Versets récités par Cheikh Mahmoud Khalil Al-Husary (everyayah.com) · lecture des textes par la voix de ton appareil · les versets cités en exemple sont récités par Al-Husary</footer>
+<style>
+article h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.tb button{background:#fbf8ee;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:5px 12px;cursor:pointer}
+.qz,.ex2{background:#fff;border:2px solid #c9a24b;border-radius:12px;padding:14px 16px;margin-top:14px}
+.qz{margin-bottom:12px}.ex2{background:#fbf8ee}
+.qz h3,.ex2 h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.qz fieldset{border:0;border-bottom:1px dashed #c9a24b;margin:0 0 10px;padding:0 0 8px}
+.qz legend{font-weight:600;padding:0 0 4px}
+.qz label{display:block;padding:3px 8px;border-radius:8px;cursor:pointer}
+.qz label.ok,.ex2 .ok{background:#d9f2e1}.qz label.ko,.ex2 .ko{background:#fbd9d9}
+.qz .why{font-size:.88rem;color:#555;margin:4px 0 0}
+.ex2 .it{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;margin-bottom:6px}
+.ex2 select{padding:5px;border-radius:8px;border:1px solid #c9a24b}
+.qz button,.ex2 button{background:#1b5e3b;color:#fff;border:0;border-radius:20px;padding:7px 16px;margin:6px 6px 0 0;cursor:pointer}
+.qz button.alt,.ex2 button.alt{background:#c9a24b;color:#1b5e3b}
+.sc{font-weight:700;margin-top:8px}
+.arx{font:400 1.15em Amiri,serif;color:#0f3d27;margin-inline-start:8px}
+.arb{display:block;font:400 1.15em Amiri,serif;color:#0f3d27}
+.ex2 em{margin-inline-start:8px;font-style:normal;font-size:.9rem}
+</style>
+<script>
+const A=(s,a)=>`https://everyayah.com/data/Husary_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const VF=["Vrai","Faux"];
+// chapitre : [titre ar, titre fr, leçons, test]
+// leçon : [titre fr, titre ar, texte ar, texte fr, versets [s,a,texte], exercice [consigne, options, [[énoncé, réponse]]]]
+// test : [question, options, index bonne réponse, explication]
+const C=[
+["الجزء الأول من النحو","Nahw — première partie (juz' 1)",[
+["Les signes du nom et du verbe","علامات الاسم والفعل","علامات الاسم: دخول «ال»، والتنوين، وحرف الجرّ، والنداء. وعلامات الفعل: «قد»، والسين وسوف، وتاء التأنيث الساكنة.","Signes du nom : « ال », le tanwīn, une préposition devant lui, l'appel (yā). Signes du verbe : « qad », le sīn ou sawfa du futur, et le tāʾ du féminin sakin (katabat).",
+ [],
+ ["Nom ou verbe ?",["Nom","Verbe"],[["الْبَيْتُ","Nom"],["قَدْ كَتَبَ","Verbe"],["رَجُلٌ","Nom"],["سَيَكْتُبُ","Verbe"]]]],
+["Les signes de l'iʿrāb","علامات الإعراب","الإعراب: تغيّر آخر الكلمة بتغيّر موقعها في الجملة. فالرفع علامته الضمّة، والنصب علامته الفتحة، والجرّ علامته الكسرة، والجزم علامته السكون.","L'iʿrāb est le changement de la fin du mot selon sa fonction : nominatif (raf') avec la damma, accusatif (naṣb) avec la fatha, génitif (jarr) avec la kasra, apocopé (jazm) avec le sukūn (pour les verbes).",
+ [[1,2,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"]],
+ ["Quel cas d'iʿrāb ?",["Raf' (nominatif)","Naṣb (accusatif)","Jarr (génitif)"],[["الطَّالِبُ","Raf' (nominatif)"],["الطَّالِبَ","Naṣb (accusatif)"],["الطَّالِبِ","Jarr (génitif)"]]]],
+["Les types de khabar","أنواع الخبر","الخبر ثلاثة أنواع: مفرد مثل «العلمُ نورٌ»، وجملة مثل «الطالبُ يقرأُ الدرسَ»، وشبه جملة مثل «الكتابُ على الطاولةِ».","Le khabar (prédicat) est de trois types : mufrad (un mot) : al-ʿilmu nūrun ; jumla (une phrase) : aṭ-ṭālibu yaqraʾu ad-darsa ; shibh jumla (groupe prépositionnel) : al-kitābu ʿalā aṭ-ṭāwilati.",
+ [],
+ ["Quel est le type du khabar dans chaque phrase ?",["Mufrad (mot seul)","Jumla (phrase)","Shibh jumla (groupe prépositionnel)"],[["الْعِلْمُ نُورٌ","Mufrad (mot seul)"],["الطَّالِبُ يَقْرَأُ الدَّرْسَ","Jumla (phrase)"],["الْكِتَابُ عَلَى الطَّاوِلَةِ","Shibh jumla (groupe prépositionnel)"]]]],
+["Texte de lecture 1 : À l'école","نص للقراءة: في المدرسة","ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا. دَخَلَ الْفَصْلَ وَجَلَسَ عَلَى الْمَقْعَدِ. فَتَحَ كِتَابَهُ وَكَتَبَ الدَّرْسَ بِالْقَلَمِ. قَالَ الْمُعَلِّمُ: اجْتَهِدُوا يَا طُلَّابُ.","Ahmed est allé à l'école le matin. Il est entré dans la classe et s'est assis sur le banc. Il a ouvert son livre et a écrit la leçon avec le stylo. Le maître a dit : Travaillez dur, élèves !<br><br><b>Vocabulaire (mufradāt) :</b><br>مَدْرَسَةٌ : école<br>فَصْلٌ : classe<br>مَقْعَدٌ : banc<br>قَلَمٌ : stylo<br>مُعَلِّمٌ : maître<br>طُلَّابٌ : élèves<br>صَبَاحًا : le matin<br>جَلَسَ : il s'est assis<br>فَتَحَ : il a ouvert",
+ [],
+ ["Quel est le sens du mot ?",["école","classe","banc","stylo","maître","élèves"],[["مَدْرَسَةٌ","école"],["فَصْلٌ","classe"],["قَلَمٌ","stylo"],["مُعَلِّمٌ","maître"],["طُلَّابٌ","élèves"]]]]
+],[
+["Lequel est un signe du nom ?",["Le tanwīn","Le sīn de futur (سَـ)","« قَدْ » devant le mot"],0,"Le tanwīn est un signe du nom."],
+["Quelle est la marque du nominatif (raf') ?",["La damma","La fatha","La kasra"],0,"Le raf' se marque par la damma."],
+["Quelle est la marque du génitif (jarr) ?",["La damma","La fatha","La kasra"],2,"Le jarr se marque par la kasra."],
+["Dans « الْكِتَابُ عَلَى الطَّاوِلَةِ », le khabar est…",["Un mot seul (mufrad)","Une phrase (jumla)","Un groupe prépositionnel (shibh jumla)"],2,"« عَلَى الطَّاوِلَةِ » est un groupe prépositionnel."]]],
+["الجزء الثاني من النحو","Nahw — deuxième partie (juz' 2)",[
+["Kāna et ses sœurs","كان وأخواتها","كان وأخواتها أفعال تدخل على الجملة الاسمية فترفع المبتدأ ويسمّى اسمها، وتنصب الخبر ويسمّى خبرها، مثل: كان الجوّ باردًا.","Kāna et ses sœurs entrent sur la phrase nominale : elles laissent le sujet au nominatif (ismuhā) et mettent le prédicat à l'accusatif (khabaruhā), ex. : kāna al-jawwu bāridan (le temps était froid).",
+ [],
+ ["Dans « كَانَ الْجَوُّ بَارِدًا » et « أَصْبَحَ الطَّالِبُ مُجْتَهِدًا », quel est le rôle de chaque mot ?",["Ism kāna (nominatif)","Khabar kāna (accusatif)"],[["الْجَوُّ","Ism kāna (nominatif)"],["بَارِدًا","Khabar kāna (accusatif)"],["الطَّالِبُ","Ism kāna (nominatif)"],["مُجْتَهِدًا","Khabar kāna (accusatif)"]]]],
+["Inna et ses sœurs","إنّ وأخواتها","إنّ وأخواتها حروف تدخل على الجملة الاسمية فتنصب المبتدأ ويسمّى اسمها، وترفع الخبر ويسمّى خبرها، مثل: إنّ العلمَ نورٌ.","Inna et ses sœurs mettent le sujet à l'accusatif (ismuhā) et le prédicat au nominatif (khabaruhā), ex. : inna al-ʿilma nūrun (certes, la science est une lumière).",
+ [[2,153,"إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ"]],
+ ["Dans « إِنَّ الْعِلْمَ نُورٌ » et « إِنَّ اللَّهَ غَفُورٌ », quel est le rôle de chaque mot ?",["Ism inna (accusatif)","Khabar inna (nominatif)"],[["الْعِلْمَ","Ism inna (accusatif)"],["نُورٌ","Khabar inna (nominatif)"],["اللَّهَ","Ism inna (accusatif)"],["غَفُورٌ","Khabar inna (nominatif)"]]]],
+["Le complément d'objet (mafʿūl bih)","المفعول به","المفعول به اسم منصوب يقع عليه فعل الفاعل، مثل: كتبَ الطالبُ الدرسَ.","Le mafʿūl bih est un nom à l'accusatif sur lequel porte l'action du sujet, ex. : kataba aṭ-ṭālibu ad-darsa (l'étudiant a écrit la leçon).",
+ [],
+ ["Dans « كَتَبَ الطَّالِبُ الدَّرْسَ », quel est le rôle de chaque mot ?",["Fiʿl","Fāʿil","Mafʿūl bih"],[["كَتَبَ","Fiʿl"],["الطَّالِبُ","Fāʿil"],["الدَّرْسَ","Mafʿūl bih"]]]],
+["Le duel et les pluriels sains","المثنّى والجمع السالم","المثنّى يُرفع بالألف ويُنصب ويُجرّ بالياء: جاء المسلمان، رأيتُ المسلمَيْنِ. وجمع المذكّر السالم يُرفع بالواو ويُنصب ويُجرّ بالياء: جاء المسلمون، رأيتُ المسلمين. وجمع المؤنّث السالم يُرفع بالضمّة ويُنصب ويُجرّ بالكسرة: المسلماتُ، المسلماتِ.","Le duel est au nominatif avec -āni et à l'accusatif / génitif avec -ayni. Le pluriel masculin sain est au nominatif avec -ūna et à l'accusatif / génitif avec -īna. Le pluriel féminin sain prend la damma (nominatif) et la kasra (accusatif et génitif) : al-muslimātu, al-muslimāti.",
+ [[1,7,"وَلَا ٱلضَّآلِّينَ"]],
+ ["Nominatif ou accusatif / génitif ?",["Nominatif","Accusatif ou génitif"],[["الْمُسْلِمَانِ","Nominatif"],["الْمُسْلِمَيْنِ","Accusatif ou génitif"],["الْمُسْلِمُونَ","Nominatif"],["الْمُسْلِمِينَ","Accusatif ou génitif"]]]],
+["Texte de lecture 2 : Au marché","نص للقراءة: في السوق","ذَهَبَتْ فَاطِمَةُ مَعَ أُمِّهَا إِلَى السُّوقِ. اشْتَرَتْ خُبْزًا وَتُفَّاحًا وَحَلِيبًا. قَالَ الْبَائِعُ: الثَّمَنُ رَخِيصٌ. دَفَعَتْ أُمُّ فَاطِمَةَ الْمَالَ وَرَجَعَتَا إِلَى الْبَيْتِ.","Fatima est allée au marché avec sa mère. Elles ont acheté du pain, des pommes et du lait. Le vendeur a dit : Le prix est bas. La mère de Fatima a payé l'argent et elles sont rentrées à la maison.<br><br><b>Vocabulaire (mufradāt) :</b><br>سُوقٌ : marché<br>خُبْزٌ : pain<br>تُفَّاحٌ : pommes<br>حَلِيبٌ : lait<br>بَائِعٌ : vendeur<br>ثَمَنٌ : prix<br>رَخِيصٌ : bon marché<br>مَالٌ : argent<br>بَيْتٌ : maison<br>اشْتَرَى : il a acheté",
+ [],
+ ["Quel est le sens du mot ?",["marché","pain","lait","vendeur","prix","argent"],[["سُوقٌ","marché"],["خُبْزٌ","pain"],["حَلِيبٌ","lait"],["بَائِعٌ","vendeur"],["ثَمَنٌ","prix"]]]]
+],[
+["Que fait kāna sur le prédicat ?",["Elle le met à l'accusatif","Elle le met au génitif","Elle le laisse au nominatif"],0,"Le khabar de kāna est à l'accusatif."],
+["Que fait inna sur le sujet ?",["Elle le met à l'accusatif","Elle le met au génitif","Elle le met au nominatif"],0,"Le ism de inna est à l'accusatif."],
+["Dans « كَتَبَ الطَّالِبُ الدَّرْسَ », quel est le mafʿūl bih ?",["الدَّرْسَ","الطَّالِبُ","كَتَبَ"],0,"Le mafʿūl bih est à l'accusatif."],
+["Dans « إِنَّ الْعِلْمَ نُورٌ », quel mot est au nominatif ?",["نُورٌ","الْعِلْمَ"],0,"Le khabar de inna est au nominatif."],
+["Le duel est au nominatif avec…",["ـانِ","ـيْنِ","ـونَ"],0,"Le duel : -āni au nominatif, -ayni sinon."],
+["Le pluriel masculin sain est au nominatif avec…",["ـونَ","ـينَ","ـاتٌ"],0,"-ūna au nominatif, -īna à l'accusatif et au génitif."]]],
+["الجزء الثالث من النحو","Nahw — troisième partie (juz' 3)",[
+["Les prépositions et le génitif","حروف الجر والمجرور","حروف الجرّ: مِنْ، إلى، عن، على، في، الباء، اللام، الكاف. والاسم بعدها مجرور بالكسرة، مثل: ذهبتُ إلى المسجدِ.","Les prépositions : min (de), ilā (vers), ʿan (de, au sujet de), ʿalā (sur), fī (dans), bi- (avec, par), li- (pour, à), ka- (comme). Le nom qui les suit est au génitif (kasra), ex. : dhahabtu ilā al-masjidi (je suis allé à la mosquée).",
+ [[1,2,"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"]],
+ ["Dans « ذَهَبْتُ إِلَى الْمَسْجِدِ » et « الْكِتَابُ فِي الْحَقِيبَةِ », quel est le rôle de chaque mot ?",["Préposition","Nom au génitif"],[["إِلَى","Préposition"],["الْمَسْجِدِ","Nom au génitif"],["فِي","Préposition"],["الْحَقِيبَةِ","Nom au génitif"]]]],
+["L'annexion (idāfa)","الإضافة","الإضافة: ضمّ اسمين: الأول مضاف، والثاني مضاف إليه مجرور، مثل: كتابُ الطالبِ. ولا يُنوَّن المضاف ولا تدخل عليه «ال».","L'idāfa unit deux noms : le premier est le muḍāf, le second le muḍāf ilayhi au génitif, ex. : kitābu aṭ-ṭālibi (le livre de l'étudiant). Le muḍāf ne prend ni tanwīn ni « ال ».",
+ [[1,4,"مَٰلِكِ يَوْمِ ٱلدِّينِ"]],
+ ["Dans « كِتَابُ الطَّالِبِ » et « بَيْتُ الْمُعَلِّمِ », quel est le rôle de chaque mot ?",["Muḍāf","Muḍāf ilayhi"],[["كِتَابُ","Muḍāf"],["الطَّالِبِ","Muḍāf ilayhi"],["بَيْتُ","Muḍāf"],["الْمُعَلِّمِ","Muḍāf ilayhi"]]]],
+["L'adjectif (naʿt)","النعت","النعت صفة تتبع الاسم الذي قبله في الإعراب والتعريف والتنكير والعدد والنوع، مثل: رجلٌ كريمٌ، الطالبةُ المجتهدةُ.","Le naʿt (adjectif qualificatif) suit le nom qualifié en cas, en définitude, en nombre et en genre, ex. : rajulun karīmun (un homme généreux), aṭ-ṭālibatu al-mujtahidatu (l'étudiante studieuse).",
+ [],
+ ["Vrai ou faux ?",VF,[["L'adjectif s'accorde avec le nom en genre.","Vrai"],["On dit « الطَّالِبَةُ الْمُجْتَهِدُ ».","Faux"],["Un nom défini a un adjectif défini.","Vrai"]]]],
+["Le ḥāl (circonstanciel d'état)","الحال","الحال وصف منصوب يبيّن هيئة الفاعل أو المفعول به وقت وقوع الفعل، مثل: جاء الطالبُ مسرعًا.","Le ḥāl est un qualificatif à l'accusatif qui précise l'état du sujet ou de l'objet au moment de l'action, ex. : jāʾa aṭ-ṭālibu musriʿan (l'étudiant est venu en se hâtant).",
+ [],
+ ["Vrai ou faux ?",VF,[["Le ḥāl est à l'accusatif.","Vrai"],["Le ḥāl précise l'état au moment de l'action.","Vrai"],["Dans « جَاءَ الطَّالِبُ مُسْرِعًا », « مُسْرِعًا » est le fāʿil.","Faux"]]]],
+["Le tamyīz (spécificatif)","التمييز","التمييز اسم نكرة منصوب يوضّح معنى مبهمًا قبله، مثل: اشتريتُ كيلو تفاحًا، وعندي عشرون كتابًا.","Le tamyīz est un nom indéfini à l'accusatif qui précise un terme vague, ex. : ishtaraytu kīlū tuffāḥan (j'ai acheté un kilo de pommes) ; ʿindī ʿishrūna kitāban (j'ai vingt livres).",
+ [],
+ ["Vrai ou faux ?",VF,[["Le tamyīz est un nom indéfini.","Vrai"],["Le tamyīz précise un terme vague.","Vrai"],["Le tamyīz prend toujours « ال ».","Faux"]]]],
+["L'exception avec « illā »","الاستثناء بإلّا","الاستثناء بـ «إلّا»: إذا كان الكلام تامًّا مثبتًا نُصب المستثنى، مثل: حضر الطلابُ إلّا زيدًا.","L'exception avec « illā » : dans une phrase complète et affirmative, le mustathnā (l'exclu) est à l'accusatif, ex. : ḥaḍara aṭ-ṭullābu illā Zaydan (les élèves sont venus sauf Zayd).",
+ [],
+ ["Dans « حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا » et « جَاءَ الضُّيُوفُ إِلَّا عَلِيًّا », quel est le rôle de chaque mot ?",["Mustathnā minhu (l'ensemble)","Mustathnā (l'exclu)"],[["الطُّلَّابُ","Mustathnā minhu (l'ensemble)"],["زَيْدًا","Mustathnā (l'exclu)"],["الضُّيُوفُ","Mustathnā minhu (l'ensemble)"],["عَلِيًّا","Mustathnā (l'exclu)"]]]],
+["Texte de lecture 3 : À la mosquée","نص للقراءة: في المسجد","دَخَلَ الْوَلَدُ الْمَسْجِدَ قَبْلَ صَلَاةِ الظُّهْرِ. تَوَضَّأَ ثُمَّ صَلَّى رَكْعَتَيْنِ. جَلَسَ الْإِمَامُ وَقَرَأَ الْقُرْآنَ. سَمِعَ النَّاسُ تِلَاوَتَهُ الْجَمِيلَةَ وَدَعَوُا اللَّهَ.","L'enfant est entré dans la mosquée avant la prière du Dhuhr. Il a fait ses ablutions puis a prié deux rak'at. L'imam s'est assis et a lu le Coran. Les gens ont écouté sa belle récitation et ont invoqué Allah.<br><br><b>Vocabulaire (mufradāt) :</b><br>مَسْجِدٌ : mosquée<br>وَلَدٌ : garçon, enfant<br>تَوَضَّأَ : il a fait ses ablutions<br>صَلَّى : il a prié<br>إِمَامٌ : imam<br>تِلَاوَةٌ : récitation<br>جَمِيلَةٌ : belle<br>دَعَا : il a invoqué<br>سَمِعَ : il a écouté / entendu",
+ [],
+ ["Quel est le sens du mot ?",["mosquée","garçon","imam","récitation","belle","prier"],[["مَسْجِدٌ","mosquée"],["وَلَدٌ","garçon"],["إِمَامٌ","imam"],["تِلَاوَةٌ","récitation"],["جَمِيلَةٌ","belle"]]]]
+],[
+["Après une préposition, le nom est…",["Au génitif","Au nominatif","À l'accusatif"],0,"Il prend la kasra."],
+["Quel mot est une préposition ?",["فِي","كِتَابٌ","كَتَبَ"],0,"« فِي » est une préposition."],
+["Dans « كِتَابُ الطَّالِبِ », quel est le muḍāf ilayhi ?",["الطَّالِبِ","كِتَابُ"],0,"Le muḍāf ilayhi est au génitif."],
+["Le muḍāf peut-il prendre « ال » ?",["Non","Oui"],0,"Le muḍāf ne prend ni « ال » ni tanwīn."],
+["L'adjectif s'accorde avec le nom en…",["Genre, nombre, cas et définitude","Genre seulement","Rien"],0,"Le naʿt suit le nom qualifié."],
+["Le ḥāl est…",["À l'accusatif","Au génitif","Au nominatif"],0,"Le ḥāl est un nom à l'accusatif."],
+["Dans « حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا », quel mot est le mustathnā ?",["زَيْدًا","الطُّلَّابُ"],0,"Le mustathnā (l'exclu) est à l'accusatif."],
+["Le tamyīz est un nom…",["Indéfini à l'accusatif","Défini au nominatif","Un verbe"],0,"Il précise un terme vague."]]]
+,["مفردات ونصوص للقراءة","Vocabulaire et textes de lecture (mufradāt)",[
+["Texte de lecture : La famille","نص للقراءة: الأسرة","أُسْرَتِي كَبِيرَةٌ. أَبِي طَبِيبٌ وَأُمِّي مُعَلِّمَةٌ. لِي أَخٌ وَأُخْتٌ. جَدِّي وَجَدَّتِي يَسْكُنَانِ فِي بَيْتٍ قَرِيبٍ. نَجْتَمِعُ كُلَّ جُمُعَةٍ.","Ma famille est grande. Mon père est médecin et ma mère est enseignante. J'ai un frère et une sœur. Mon grand-père et ma grand-mère habitent dans une maison proche. Nous nous réunissons chaque vendredi.<br><br><b>Vocabulaire (mufradāt) :</b><br>أُسْرَةٌ : famille<br>أَبٌ : père<br>أُمٌّ : mère<br>أَخٌ : frère<br>أُخْتٌ : sœur<br>جَدٌّ : grand-père<br>جَدَّةٌ : grand-mère<br>طَبِيبٌ : médecin<br>مُعَلِّمَةٌ : enseignante<br>يَسْكُنُ : il habite<br>قَرِيبٌ : proche",
+ [],
+ ["Quel est le sens du mot ?",["père","mère","frère","sœur","grand-père","grand-mère"],[["أَبٌ","père"],["أُمٌّ","mère"],["أَخٌ","frère"],["أُخْتٌ","sœur"],["جَدَّةٌ","grand-mère"]]]],
+["Texte de lecture : Les couleurs","نص للقراءة: الألوان","السَّمَاءُ زَرْقَاءُ وَالْعُشْبُ أَخْضَرُ. الشَّمْسُ صَفْرَاءُ وَالثَّلْجُ أَبْيَضُ. اللَّيْلُ أَسْوَدُ وَالْوَرْدَةُ حَمْرَاءُ.","Le ciel est bleu et l'herbe est verte. Le soleil est jaune et la neige est blanche. La nuit est noire et la rose est rouge.<br><br><b>Vocabulaire (mufradāt) :</b><br>أَزْرَقُ : bleu<br>أَخْضَرُ : vert<br>أَصْفَرُ : jaune<br>أَبْيَضُ : blanc<br>أَسْوَدُ : noir<br>أَحْمَرُ : rouge<br>سَمَاءٌ : ciel<br>عُشْبٌ : herbe<br>ثَلْجٌ : neige<br>وَرْدَةٌ : rose<br>لَيْلٌ : nuit",
+ [],
+ ["Quel est le sens du mot ?",["bleu","vert","jaune","blanc","noir","rouge"],[["أَزْرَقُ","bleu"],["أَخْضَرُ","vert"],["أَصْفَرُ","jaune"],["أَبْيَضُ","blanc"],["أَسْوَدُ","noir"]]]],
+["Texte de lecture : Les métiers","نص للقراءة: المهن","فِي الْمَدِينَةِ أَصْحَابُ مِهَنٍ كَثِيرَةٍ. الطَّبِيبُ يُعَالِجُ الْمَرْضَى، وَالْمُهَنْدِسُ يَبْنِي الْجُسُورَ، وَالنَّجَّارُ يَصْنَعُ الْأَثَاثَ، وَالْفَلَّاحُ يَزْرَعُ الْأَرْضَ، وَالتَّاجِرُ يَبِيعُ وَيَشْتَرِي.","Dans la ville il y a beaucoup de métiers. Le médecin soigne les malades, l'ingénieur construit des ponts, le menuisier fabrique les meubles, l'agriculteur cultive la terre et le commerçant vend et achète.<br><br><b>Vocabulaire (mufradāt) :</b><br>طَبِيبٌ : médecin<br>مُهَنْدِسٌ : ingénieur<br>نَجَّارٌ : menuisier<br>فَلَّاحٌ : agriculteur<br>تَاجِرٌ : commerçant<br>مَرِيضٌ : malade<br>جِسْرٌ : pont<br>أَثَاثٌ : meubles<br>يَزْرَعُ : il cultive<br>يَبْنِي : il construit",
+ [],
+ ["Quel est le sens du mot ?",["médecin","ingénieur","menuisier","agriculteur","commerçant","malade"],[["طَبِيبٌ","médecin"],["مُهَنْدِسٌ","ingénieur"],["نَجَّارٌ","menuisier"],["فَلَّاحٌ","agriculteur"],["تَاجِرٌ","commerçant"]]]],
+["Texte de lecture : Le corps humain","نص للقراءة: الجسم","لِلْإِنْسَانِ رَأْسٌ وَعَيْنَانِ وَأُذُنَانِ وَأَنْفٌ وَفَمٌ. نَرَى بِالْعَيْنِ وَنَسْمَعُ بِالْأُذُنِ وَنَأْكُلُ بِالْفَمِ. وَلَهُ يَدَانِ وَرِجْلَانِ. الْقَلْبُ فِي الصَّدْرِ.","L'être humain a une tête, deux yeux, deux oreilles, un nez et une bouche. Nous voyons avec l'œil, entendons avec l'oreille et mangeons avec la bouche. Il a deux mains et deux jambes. Le cœur est dans la poitrine.<br><br><b>Vocabulaire (mufradāt) :</b><br>رَأْسٌ : tête<br>عَيْنٌ : œil<br>أُذُنٌ : oreille<br>أَنْفٌ : nez<br>فَمٌ : bouche<br>يَدٌ : main<br>رِجْلٌ : jambe / pied<br>قَلْبٌ : cœur<br>صَدْرٌ : poitrine<br>نَرَى : nous voyons<br>نَسْمَعُ : nous entendons",
+ [],
+ ["Quel est le sens du mot ?",["tête","œil","oreille","nez","bouche","main"],[["رَأْسٌ","tête"],["عَيْنٌ","œil"],["أُذُنٌ","oreille"],["أَنْفٌ","nez"],["فَمٌ","bouche"]]]]
+],[
+["Que signifie « أُمٌّ » ?",["mère","père","sœur"],0,"Révise le texte de lecture sur la famille."],
+["Quel mot veut dire « bleu » ?",["أَزْرَقُ","أَحْمَرُ","أَخْضَرُ"],0,"Révise le texte de lecture sur les couleurs."],
+["Que signifie « طَبِيبٌ » ?",["médecin","menuisier","commerçant"],0,"Révise le texte de lecture sur les métiers."],
+["Quel mot veut dire « oreille » ?",["أُذُنٌ","أَنْفٌ","فَمٌ"],0,"Révise le texte de lecture sur le corps humain."],
+["Que signifie « جَدَّةٌ » ?",["grand-mère","sœur","mère"],0,"Révise le texte de lecture sur la famille."]]]
+];
+const T={
+"Nom ou verbe ?":"اسم أم فعل؟",
+"Quel cas d'iʿrāb ?":"ما حالة الإعراب؟","Raf' (nominatif)":"رفع","Naṣb (accusatif)":"نصب","Jarr (génitif)":"جر",
+"Quel est le type du khabar dans chaque phrase ?":"ما نوع الخبر في كل جملة؟","Mufrad (mot seul)":"مفرد","Jumla (phrase)":"جملة","Shibh jumla (groupe prépositionnel)":"شبه جملة",
+"Quel est le sens du mot ?":"ما معنى الكلمة؟",
+"Dans « كَانَ الْجَوُّ بَارِدًا » et « أَصْبَحَ الطَّالِبُ مُجْتَهِدًا », quel est le rôle de chaque mot ?":"في «كَانَ الْجَوُّ بَارِدًا» و«أَصْبَحَ الطَّالِبُ مُجْتَهِدًا»، ما دور كل كلمة؟","Ism kāna (nominatif)":"اسم كان (مرفوع)","Khabar kāna (accusatif)":"خبر كان (منصوب)",
+"Dans « إِنَّ الْعِلْمَ نُورٌ » et « إِنَّ اللَّهَ غَفُورٌ », quel est le rôle de chaque mot ?":"في «إِنَّ الْعِلْمَ نُورٌ» و«إِنَّ اللَّهَ غَفُورٌ»، ما دور كل كلمة؟","Ism inna (accusatif)":"اسم إن (منصوب)","Khabar inna (nominatif)":"خبر إن (مرفوع)",
+"Dans « كَتَبَ الطَّالِبُ الدَّرْسَ », quel est le rôle de chaque mot ?":"في «كَتَبَ الطَّالِبُ الدَّرْسَ»، ما دور كل كلمة؟","Fiʿl":"فعل","Fāʿil":"فاعل","Mafʿūl bih":"مفعول به",
+"Dans « ذَهَبْتُ إِلَى الْمَسْجِدِ » et « الْكِتَابُ فِي الْحَقِيبَةِ », quel est le rôle de chaque mot ?":"في «ذَهَبْتُ إِلَى الْمَسْجِدِ» و«الْكِتَابُ فِي الْحَقِيبَةِ»، ما دور كل كلمة؟","Préposition":"حرف جر","Nom au génitif":"اسم مجرور",
+"Dans « كِتَابُ الطَّالِبِ » et « بَيْتُ الْمُعَلِّمِ », quel est le rôle de chaque mot ?":"في «كِتَابُ الطَّالِبِ» و«بَيْتُ الْمُعَلِّمِ»، ما دور كل كلمة؟","Muḍāf":"مضاف","Muḍāf ilayhi":"مضاف إليه",
+"L'adjectif s'accorde avec le nom en genre.":"النعت يطابق المنعوت في النوع.","On dit « الطَّالِبَةُ الْمُجْتَهِدُ ».":"يصحّ أن نقول «الطَّالِبَةُ الْمُجْتَهِدُ».","Un nom défini a un adjectif défini.":"المنعوت المعرّف نعته معرّف.",
+"Lequel est un signe du nom ?":"أيّها علامة من علامات الاسم؟","Le tanwīn":"التنوين","Le sīn de futur (سَـ)":"سين الاستقبال (سَـ)","« قَدْ » devant le mot":"«قَدْ» قبل الكلمة","Le tanwīn est un signe du nom.":"التنوين من علامات الاسم.",
+"Quelle est la marque du nominatif (raf') ?":"ما علامة الرفع؟","La damma":"الضمة","La kasra":"الكسرة","Le raf' se marque par la damma.":"علامة الرفع الضمة.",
+"Quelle est la marque du génitif (jarr) ?":"ما علامة الجر؟","Le jarr se marque par la kasra.":"علامة الجر الكسرة.",
+"Dans « الْكِتَابُ عَلَى الطَّاوِلَةِ », le khabar est…":"في «الْكِتَابُ عَلَى الطَّاوِلَةِ»، الخبر…","Un mot seul (mufrad)":"مفرد","Une phrase (jumla)":"جملة","Un groupe prépositionnel (shibh jumla)":"شبه جملة","« عَلَى الطَّاوِلَةِ » est un groupe prépositionnel.":"«عَلَى الطَّاوِلَةِ» شبه جملة.",
+"Que fait kāna sur le prédicat ?":"ماذا تفعل «كان» بالخبر؟","Elle le met à l'accusatif":"تنصبه","Elle le met au génitif":"تجرّه","Elle le laisse au nominatif":"تتركه مرفوعًا","Le khabar de kāna est à l'accusatif.":"خبر كان منصوب.",
+"Que fait inna sur le sujet ?":"ماذا تفعل «إنّ» بالمبتدأ؟","Elle le met au nominatif":"ترفعه","Le ism de inna est à l'accusatif.":"اسم إن منصوب.",
+"Dans « كَتَبَ الطَّالِبُ الدَّرْسَ », quel est le mafʿūl bih ?":"في «كَتَبَ الطَّالِبُ الدَّرْسَ»، ما المفعول به؟","Le mafʿūl bih est à l'accusatif.":"المفعول به منصوب.",
+"Dans « إِنَّ الْعِلْمَ نُورٌ », quel mot est au nominatif ?":"في «إِنَّ الْعِلْمَ نُورٌ»، أي كلمة مرفوعة؟","Le khabar de inna est au nominatif.":"خبر إن مرفوع.",
+"Après une préposition, le nom est…":"الاسم بعد حرف الجر…","Au génitif":"مجرور","Au nominatif":"مرفوع","À l'accusatif":"منصوب","Il prend la kasra.":"يأخذ الكسرة.",
+"Quel mot est une préposition ?":"أي كلمة حرف جر؟","« فِي » est une préposition.":"«فِي» حرف جر.",
+"Dans « كِتَابُ الطَّالِبِ », quel est le muḍāf ilayhi ?":"في «كِتَابُ الطَّالِبِ»، ما المضاف إليه؟","Le muḍāf ilayhi est au génitif.":"المضاف إليه مجرور.",
+"Le muḍāf peut-il prendre « ال » ?":"هل يقبل المضاف «ال»؟","Le muḍāf ne prend ni « ال » ni tanwīn.":"المضاف لا تدخل عليه «ال» ولا ينوّن.",
+"L'adjectif s'accorde avec le nom en…":"النعت يطابق المنعوت في…","Genre, nombre, cas et définitude":"النوع والعدد والإعراب والتعريف","Genre seulement":"النوع فقط","Rien":"لا شيء","Le naʿt suit le nom qualifié.":"النعت تابع للمنعوت.",
+"Nominatif ou accusatif / génitif ?":"مرفوع أم منصوب أو مجرور؟","Nominatif":"مرفوع","Accusatif ou génitif":"منصوب أو مجرور",
+"Le ḥāl est à l'accusatif.":"الحال منصوب.","Le ḥāl précise l'état au moment de l'action.":"الحال يبيّن الهيئة وقت وقوع الفعل.","Dans « جَاءَ الطَّالِبُ مُسْرِعًا », « مُسْرِعًا » est le fāʿil.":"في «جَاءَ الطَّالِبُ مُسْرِعًا»، «مُسْرِعًا» هو الفاعل.",
+"Le tamyīz est un nom indéfini.":"التمييز اسم نكرة.","Le tamyīz précise un terme vague.":"التمييز يوضّح معنى مبهمًا.","Le tamyīz prend toujours « ال ».":"التمييز تدخل عليه «ال» دائمًا.",
+"Dans « حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا » et « جَاءَ الضُّيُوفُ إِلَّا عَلِيًّا », quel est le rôle de chaque mot ?":"في «حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا» و«جَاءَ الضُّيُوفُ إِلَّا عَلِيًّا»، ما دور كل كلمة؟","Mustathnā minhu (l'ensemble)":"مستثنى منه","Mustathnā (l'exclu)":"مستثنى",
+"Le duel est au nominatif avec…":"المثنى يُرفع بـ…","Le duel : -āni au nominatif, -ayni sinon.":"المثنى: ـانِ رفعًا، ـيْنِ نصبًا وجرًّا.",
+"Le pluriel masculin sain est au nominatif avec…":"جمع المذكر السالم يُرفع بـ…","-ūna au nominatif, -īna à l'accusatif et au génitif.":"ـونَ رفعًا، ـينَ نصبًا وجرًّا.",
+"Le ḥāl est…":"الحال…","À l'accusatif":"منصوب","Le ḥāl est un nom à l'accusatif.":"الحال اسم منصوب.",
+"Dans « حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا », quel mot est le mustathnā ?":"في «حَضَرَ الطُّلَّابُ إِلَّا زَيْدًا»، أي كلمة هي المستثنى؟","Le mustathnā (l'exclu) est à l'accusatif.":"المستثنى منصوب.",
+"Le tamyīz est un nom…":"التمييز اسم…","Indéfini à l'accusatif":"نكرة منصوب","Défini au nominatif":"معرفة مرفوع","Un verbe":"فعل","Il précise un terme vague.":"يوضّح معنى مبهمًا.",
+"Que signifie « أُمٌّ » ?":"ما معنى «أُمٌّ»؟","Révise le texte de lecture sur la famille.":"راجع نص القراءة عن الأسرة.",
+"Quel mot veut dire « bleu » ?":"أي كلمة تعني «bleu» (الأزرق)؟","Révise le texte de lecture sur les couleurs.":"راجع نص القراءة عن الألوان.",
+"Que signifie « طَبِيبٌ » ?":"ما معنى «طَبِيبٌ»؟","Révise le texte de lecture sur les métiers.":"راجع نص القراءة عن المهن.",
+"Quel mot veut dire « oreille » ?":"أي كلمة تعني «oreille» (الأذن)؟","Révise le texte de lecture sur le corps humain.":"راجع نص القراءة عن الجسم.",
+"Que signifie « جَدَّةٌ » ?":"ما معنى «جَدَّةٌ»؟",
+
+"L'alphabet arabe compte 28 lettres.":"الحروف الهجائية العربية ثمانية وعشرون حرفًا.","L'arabe s'écrit de gauche à droite.":"تُكتب العربية من اليسار إلى اليمين.","La forme d'une lettre peut changer selon sa place dans le mot.":"يتغير شكل الحرف بحسب موضعه في الكلمة.",
+"Quelle voyelle ou quel signe ?":"ما الحركة أو العلامة؟","Fatha":"فتحة","Damma":"ضمة","Kasra":"كسرة","Sukūn":"سكون","Chadda":"شدة",
+"Nom, verbe ou particule ?":"اسم أم فعل أم حرف؟","Nom":"اسم","Verbe":"فعل","Particule":"حرف",
+"Quel est le pronom arabe correspondant ?":"ما الضمير العربي المناسب؟",
+"Masculin ou féminin ?":"مذكّر أم مؤنّث؟","Masculin":"مذكّر","Féminin":"مؤنّث",
+"Singulier, duel ou pluriel ?":"مفرد أم مثنى أم جمع؟","Singulier":"مفرد","Duel":"مثنى","Pluriel":"جمع",
+"Défini ou indéfini ?":"معرفة أم نكرة؟","Défini":"معرفة","Indéfini":"نكرة",
+"Dans « الطَّالِبُ مُجْتَهِدٌ » et « اللَّهُ الصَّمَدُ », quel est le rôle de chaque mot ?":"في «الطَّالِبُ مُجْتَهِدٌ» و«اللَّهُ الصَّمَدُ»، ما دور كل كلمة؟","Mubtadaʾ (sujet)":"مبتدأ","Khabar (prédicat)":"خبر",
+"Dans « ذَهَبَ الطَّالِبُ » et « جَاءَ نَصْرُ اللَّهِ », quel est le rôle de chaque mot ?":"في «ذَهَبَ الطَّالِبُ» و«جَاءَ نَصْرُ اللَّهِ»، ما دور كل كلمة؟","Fiʿl (verbe)":"فعل","Fāʿil (sujet)":"فاعل",
+"Quelle forme du verbe ?":"ما صيغة الفعل؟","Passé (māḍī)":"ماضٍ","Présent (muḍāriʿ)":"مضارع","Impératif (amr)":"أمر",
+"Combien de lettres compte l'alphabet arabe ?":"كم حرفًا في الأبجدية العربية؟","26":"٢٦","28":"٢٨","30":"٣٠","28 lettres.":"ثمانية وعشرون حرفًا.",
+"Dans quel sens écrit-on l'arabe ?":"في أي اتجاه تُكتب العربية؟","De droite à gauche":"من اليمين إلى اليسار","De gauche à droite":"من اليسار إلى اليمين","De haut en bas":"من الأعلى إلى الأسفل","L'arabe s'écrit de droite à gauche.":"تُكتب العربية من اليمين إلى اليسار.",
+"Quel signe double une lettre ?":"أي علامة تضاعف الحرف؟","La chadda":"الشدة","Le sukūn":"السكون","La fatha":"الفتحة","La chadda (ـّ) double la lettre.":"الشدة (ـّ) تضعّف الحرف.",
+"Combien y a-t-il de voyelles brèves ?":"كم عدد الحركات القصيرة؟","Fatha, damma, kasra.":"الفتحة والضمة والكسرة.",
+"Combien y a-t-il de parties du discours ?":"كم أقسام الكلام؟","Nom, verbe, particule.":"اسم وفعل وحرف.",
+"Quel mot est un verbe ?":"أي كلمة فعل؟","Le verbe exprime une action.":"الفعل يدلّ على حدث.",
+"Que signifie « أنا » ?":"ما معنى «أنا»؟","« أنا » est le pronom de la 1re personne du singulier.":"«أنا» ضمير المتكلم المفرد.",
+"Que signifie « هي » ?":"ما معنى «هي»؟","« هي » est le pronom de la 3e personne du féminin singulier.":"«هي» ضمير الغائبة المفردة.",
+"Quelle est la marque habituelle du féminin ?":"ما العلامة الغالبة للمؤنث؟","Le tāʾ marbūṭa (ة)":"التاء المربوطة (ة)","Ex. : ṭālib → ṭāliba.":"مثال: طالب ← طالبة.",
+"Quel est le duel de مُسْلِمٌ ?":"ما مثنى «مُسْلِمٌ»؟","Le duel se forme avec -āni ou -ayni.":"يُصاغ المثنى بزيادة «ان» أو «ين».",
+"Que fait « ال » devant un nom ?":"ماذا تفعل «ال» قبل الاسم؟","Il le rend défini":"تجعله معرفة","Il le met au pluriel":"تجعله جمعًا","Il le met au féminin":"تجعله مؤنثًا","« ال » rend le nom défini.":"«ال» تعرّف الاسم.",
+"Un nom défini prend-il le tanwīn ?":"هل يُنوَّن الاسم المعرّف؟","Non":"لا","Oui":"نعم","Le tanwīn est réservé au nom indéfini.":"التنوين خاص بالنكرة.",
+"Par quoi commence une phrase nominale ?":"بماذا تبدأ الجملة الاسمية؟","Par un nom":"باسم","Par un verbe":"بفعل","Par une particule":"بحرف","Elle commence par un nom.":"تبدأ باسم.",
+"Une phrase nominale est formée de…":"تتكون الجملة الاسمية من…","Mubtadaʾ et khabar":"مبتدأ وخبر","Fiʿl et fāʿil":"فعل وفاعل","Ḥarf et ism":"حرف واسم","Sujet et prédicat.":"المبتدأ والخبر.",
+"Par quoi commence une phrase verbale ?":"بماذا تبدأ الجملة الفعلية؟","Elle commence par un verbe.":"تبدأ بفعل.",
+"Dans « ذَهَبَ الطَّالِبُ », quel est le fāʿil ?":"في «ذَهَبَ الطَّالِبُ»، ما الفاعل؟","Le fāʿil est celui qui fait l'action.":"الفاعل هو من قام بالفعل.",
+"Quel mot est au passé ?":"أي كلمة ماضٍ؟","Le passé (māḍī) exprime une action accomplie.":"الماضي يدلّ على حدث مضى.",
+"Quel mot est un impératif ?":"أي كلمة فعل أمر؟","L'impératif exprime un ordre.":"الأمر يدلّ على طلب.",
+"Que signifie « يَكْتُبُ » ?":"ما معنى «يَكْتُبُ»؟","Le muḍāriʿ exprime le présent.":"المضارع يدلّ على الحاضر.",
+"Que dit la sourate Al-ʿAlaq, verset 1 ?":"ماذا تقول سورة العلق، الآية ١؟","« Lis, au nom de ton Seigneur qui a créé »":"«اقرأ باسم ربك الذي خلق»","« Dis : Il est Allah, Unique »":"«قل هو الله أحد»","« Louange à Allah »":"«الحمد لله»","C'est le premier ordre : « Lis ! » (iqraʾ).":"هذا أول أمر: «اقرأ».",
+
+"Vrai":"صحيح","Faux":"خطأ","Vrai ou faux ?":"صحيح أم خطأ؟",
+"2":"٢","3":"٣","4":"٤","5":"٥","6":"٦","7":"٧","1 temps":"حركة واحدة","2 temps":"حركتان","4 temps":"أربع حركات","6 temps":"ست حركات","4 à 5 temps":"٤ إلى ٥ حركات",
+"Le tawhid consiste à adorer Allah seul.":"التوحيد هو إفراد الله وحده بالعبادة.",
+"Le tawhid signifie croire en plusieurs divinités.":"التوحيد يعني الإيمان بآلهة متعددة.",
+"Le mot tawhid vient de l'idée de « rendre unique ».":"كلمة التوحيد مأخوذة من معنى «جعل الشيء واحدًا».",
+"Tous les prophètes ont appelé au tawhid.":"جميع الأنبياء دعوا إلى التوحيد.",
+"Les hommes ont été créés pour accumuler des richesses.":"خُلق الناس لجمع الأموال.",
+"Le message des prophètes diffère sur le tawhid.":"رسالة الأنبياء مختلفة في التوحيد.",
+"Allah seul est le Créateur.":"الله وحده هو الخالق.",
+"Quelqu'un d'autre qu'Allah peut donner la vie par lui-même.":"يمكن لغير الله أن يُحيي بنفسه.",
+"Ce tawhid concerne la gestion de l'univers par Allah seul.":"هذا التوحيد يتعلق بتدبير الله وحده لشؤون الكون.",
+"Conforme ou contraire au tawhid ?":"موافق للتوحيد أم مخالف له؟","Conforme au tawhid":"موافق للتوحيد","Contraire au tawhid":"مخالف للتوحيد",
+"Adresser sa prière uniquement à Allah.":"توجيه الدعاء والصلاة إلى الله وحده.",
+"Invoquer un défunt pour qu'il exauce un souhait.":"دعاء الميت لتحقيق حاجة.",
+"S'en remettre à Allah (tawakkul).":"التوكل على الله.",
+"Quelle erreur est décrite ?":"ما الخطأ الموصوف؟","Taḥrīf":"التحريف","Taʿṭīl":"التعطيل","Takyīf":"التكييف","Tamthīl":"التمثيل",
+"Déformer le sens d'un attribut d'Allah.":"تحريف معنى صفة من صفات الله.",
+"Nier un attribut qu'Allah S'est donné.":"إنكار صفة أثبتها الله لنفسه.",
+"Décrire la manière dont est un attribut d'Allah.":"تحديد كيفية صفة من صفات الله.",
+"Dire qu'Allah ressemble à Sa création.":"القول بأن الله يشبه خلقه.",
+"Le shirk est le plus grand péché.":"الشرك أعظم الذنوب.",
+"Allah pardonne le shirk à celui qui meurt dessus sans repentir.":"الله يغفر الشرك لمن مات عليه دون توبة.",
+"Prier un autre qu'Allah est du shirk.":"دعاء غير الله شرك.",
+"Majeur ou mineur ?":"أكبر أم أصغر؟","Shirk majeur":"شرك أكبر","Shirk mineur":"شرك أصغر",
+"Invoquer un autre qu'Allah.":"دعاء غير الله.","L'ostentation (riyā') dans l'adoration.":"الرياء في العبادة.","Adorer une idole.":"عبادة الصنم.","Adorer une idole":"عبادة الصنم",
+"Il y a six piliers de la foi.":"أركان الإيمان ستة.",
+"Croire au destin ne fait pas partie des piliers.":"الإيمان بالقدر ليس من أركان الإيمان.",
+"Croire aux anges fait partie des piliers.":"الإيمان بالملائكة من أركان الإيمان.",
+"Quel degré du destin ?":"أي مرتبة من مراتب القدر؟","Science":"العلم","Écriture":"الكتابة","Volonté":"المشيئة","Création":"الخلق",
+"Allah sait tout ce qui sera.":"الله يعلم كل ما سيكون.","Tout est consigné dans la Tablette préservée.":"كل شيء مكتوب في اللوح المحفوظ.",
+"Rien n'arrive sans la volonté d'Allah.":"لا يحدث شيء إلا بمشيئة الله.","Allah crée les actes et les créatures.":"الله خالق الأفعال والمخلوقات.",
+"Négation ou affirmation ?":"نفي أم إثبات؟","Négation (nafy)":"نفي","Affirmation (ithbāt)":"إثبات",
+"« Lā ilāha » : il n'y a aucune divinité.":"«لا إله»: لا معبود بحق.","« Illā Allāh » : sauf Allah.":"«إلا الله»: إلا الله وحده.",
+"Quel est le sens du mot tawhid ?":"ما معنى كلمة التوحيد؟","Affirmer l'unicité d'Allah":"إثبات وحدانية الله","Prier cinq fois par jour":"الصلاة خمس مرات في اليوم","Jeûner le Ramadan":"صيام رمضان","Tawhid = affirmer qu'Allah est Unique.":"التوحيد: إثبات أن الله واحد.",
+"Pourquoi Allah a-t-Il créé les hommes et les djinns ?":"لماذا خلق الله الإنس والجن؟","Pour L'adorer":"لعبادته","Pour le commerce":"للتجارة","Pour voyager":"للسفر","Sourate 51, verset 56.":"سورة الذاريات، الآية ٥٦.",
+"Quel est le thème de la sourate Al-Ikhlāṣ ?":"ما موضوع سورة الإخلاص؟","Le jeûne":"الصيام","L'unicité d'Allah":"وحدانية الله","L'héritage":"الميراث","« Dis : Il est Allah, Unique. »":"«قل هو الله أحد».",
+"Quel est l'appel commun de tous les prophètes ?":"ما الدعوة المشتركة لجميع الأنبياء؟","Adorer Allah seul":"عبادة الله وحده","Construire des villes":"بناء المدن","Faire la guerre":"الحرب","Sourate 21, verset 25.":"سورة الأنبياء، الآية ٢٥.",
+"Combien y a-t-il de catégories de tawhid ?":"كم أقسام التوحيد؟","Rubūbiyya, ulūhiyya, asmā' wa ṣifāt.":"الربوبية والألوهية والأسماء والصفات.",
+"Quelle catégorie consiste à croire qu'Allah seul est Créateur ?":"أي قسم يعني الإيمان بأن الله وحده الخالق؟","Rubūbiyya":"الربوبية","Ulūhiyya":"الألوهية","Asmā' wa ṣifāt":"الأسماء والصفات","C'est le tawhid de la seigneurie.":"هو توحيد الربوبية.",
+"Quelle catégorie consiste à adorer Allah seul ?":"أي قسم يعني إفراد الله بالعبادة؟","C'est le tawhid de l'adoration.":"هو توحيد الألوهية.",
+"Que dit le verset 42:11 ?":"ماذا يقول الله في الآية ١١ من سورة الشورى؟","Rien ne Lui est semblable":"ليس كمثله شيء","Il ressemble à Sa création":"هو يشبه خلقه","Il n'a pas d'attributs":"ليس له صفات","« Il n'y a rien qui Lui ressemble. »":"«ليس كمثله شيء».",
+"Que signifie le shirk ?":"ما معنى الشرك؟","Détourner l'adoration vers un autre qu'Allah":"صرف العبادة لغير الله","Oublier une prière":"نسيان صلاة","Retarder le jeûne":"تأخير الصيام","C'est associer à Allah dans l'adoration.":"هو الإشراك مع الله في العبادة.",
+"Combien y a-t-il de types de shirk ?":"كم أنواع الشرك؟","Majeur et mineur.":"أكبر وأصغر.",
+"Quel est un exemple de shirk mineur ?":"ما مثال الشرك الأصغر؟","L'ostentation (riyā')":"الرياء","Invoquer les morts":"دعاء الأموات","Les deux autres sont du shirk majeur.":"الآخران من الشرك الأكبر.",
+"Que dit le verset 31:13 ?":"ماذا تقول الآية ١٣ من سورة لقمان؟","Le shirk est une grande injustice":"الشرك ظلم عظيم","Le shirk est permis":"الشرك جائز","Le shirk est léger":"الشرك أمر هيّن","« Le shirk est une injustice énorme. »":"«إن الشرك لظلم عظيم».",
+"Combien y a-t-il de piliers de la foi ?":"كم أركان الإيمان؟","Six piliers.":"ستة أركان.",
+"Lequel n'est pas un pilier de la foi ?":"أيّها ليس من أركان الإيمان؟","Le Jour dernier":"اليوم الآخر","Le destin":"القدر","Le pèlerinage":"الحج","Le pèlerinage est un pilier de l'islam.":"الحج من أركان الإسلام.",
+"Combien y a-t-il de degrés dans la foi au destin ?":"كم مراتب الإيمان بالقدر؟","Science, écriture, volonté, création.":"العلم والكتابة والمشيئة والخلق.",
+"Que dit le verset 54:49 ?":"ماذا تقول الآية ٤٩ من سورة القمر؟","Tout a été créé avec une mesure décrétée":"كل شيء خُلق بقدر","Le destin n'existe pas":"القدر غير موجود","L'homme crée tout seul":"الإنسان يخلق وحده","« Nous avons créé toute chose avec mesure. »":"«إنا كل شيء خلقناه بقدر».",
+"Que signifie lā ilāha illā Allāh ?":"ما معنى لا إله إلا الله؟","Nul n'est digne d'adoration sauf Allah":"لا معبود بحق إلا الله","Allah est grand":"الله أكبر","Allah pardonne":"الله يغفر","C'est le sens de la profession de foi.":"هذا معنى كلمة التوحيد.",
+"Quelle partie est la négation ?":"أي جزء هو النفي؟","Lā ilāha":"لا إله","Illā Allāh":"إلا الله","Elle nie toute divinité autre.":"تنفي كل إله غيره.",
+"Quelle partie est l'affirmation ?":"أي جزء هو الإثبات؟","Elle affirme qu'Allah seul est adoré.":"تثبت أن الله وحده المعبود.",
+"Cette parole est…":"هذه الكلمة هي…","Le fondement de l'islam":"أساس الإسلام","Une invocation facultative":"دعاء اختياري","Un pilier du pèlerinage":"ركن من أركان الحج","Elle est le fondement de la religion.":"هي أساس الدين.",
+"Le Coran est la première source du fiqh.":"القرآن هو المصدر الأول للفقه.","Le fiqh étudie uniquement la croyance.":"الفقه يدرس العقيدة فقط.","Le qiyās (analogie) est une source du fiqh.":"القياس مصدر من مصادر الفقه.",
+"Quel statut ?":"ما الحكم؟","Obligatoire":"واجب","Recommandé":"مندوب","Permis":"مباح","Interdit":"حرام",
+"La prière du Dhuhr.":"صلاة الظهر.","Le jeûne volontaire du lundi.":"صيام يوم الاثنين تطوعًا.","Boire de l'eau.":"شرب الماء.","Consommer de l'alcool.":"شرب الخمر.",
+"Obligation ou recommandé ?":"فرض أم سنة؟","Obligation":"فرض","Sunna / recommandé":"سنة / مستحب",
+"Laver le visage.":"غسل الوجه.","Essuyer la tête.":"مسح الرأس.","Utiliser le siwāk.":"استعمال السواك.","Laver les pieds jusqu'aux chevilles.":"غسل الرجلين إلى الكعبين.",
+"Les gaz annulent le woudou'.":"الريح تنقض الوضوء.","Boire de l'eau annule le woudou'.":"شرب الماء ينقض الوضوء.","Le sommeil profond annule le woudou'.":"النوم الثقيل ينقض الوضوء.",
+"Ghusl ou woudou' ?":"غسل أم وضوء؟","Ghusl":"الغسل","Woudou'":"الوضوء",
+"Après la fin des règles.":"بعد انتهاء الحيض.","Après avoir uriné.":"بعد البول.","Après un rapport conjugal.":"بعد الجماع.","Après un sommeil profond.":"بعد النوم الثقيل.",
+"Combien de rak'at ?":"كم عدد الركعات؟","Fajr":"الفجر","Maghrib":"المغرب","Dhuhr":"الظهر","ʿIshā'":"العشاء",
+"Condition ou pilier ?":"شرط أم ركن؟","Condition (avant la prière)":"شرط (قبل الصلاة)","Pilier (dans la prière)":"ركن (داخل الصلاة)",
+"Se tourner vers la qibla.":"استقبال القبلة.","Le sujūd (prosternation).":"السجود.","Être en état de pureté.":"الطهارة.","Le takbīr d'ouverture.":"تكبيرة الإحرام.",
+"La zakat sur l'argent liquide est de 2,5 %.":"زكاة النقود ٢٫٥٪.","La zakat est due même si la richesse est sous le seuil.":"الزكاة واجبة ولو كان المال دون النصاب.","Les pauvres font partie des bénéficiaires.":"الفقراء من مستحقي الزكاة.",
+"Le jeûne commence au lever du Fajr.":"يبدأ الصيام من طلوع الفجر.","Manger par oubli annule le jeûne.":"الأكل نسيانًا يبطل الصيام.","Le jeûne se termine au coucher du soleil.":"ينتهي الصيام بغروب الشمس.",
+"Le hajj est obligatoire une fois dans la vie pour celui qui en est capable.":"الحج فرض مرة في العمر على المستطيع.","La station à ʿArafa est un pilier du hajj.":"الوقوف بعرفة ركن من أركان الحج.","Le hajj est obligatoire chaque année.":"الحج واجب كل عام.",
+"Permis ou interdit ?":"مباح أم محرّم؟","Une vente honnête et consentie.":"بيع صادق عن تراضٍ.","Prêter de l'argent à intérêt (ribā).":"الإقراض بفائدة (الربا).","Cacher un défaut de la marchandise.":"إخفاء عيب في السلعة.",
+"Qu'étudie le fiqh ?":"ماذا يدرس علم الفقه؟","Les règles pratiques de la loi islamique":"الأحكام العملية في الشريعة الإسلامية","L'histoire des prophètes":"قصص الأنبياء","La grammaire arabe":"قواعد اللغة العربية","Le fiqh traite des actes : prière, jeûne, transactions…":"الفقه يبحث في الأعمال: الصلاة والصيام والمعاملات…",
+"Laquelle est une source du fiqh ?":"أيّها مصدر من مصادر الفقه؟","Le consensus (ijmāʿ)":"الإجماع","Un rêve":"حلم","Une opinion sans preuve":"رأي بلا دليل","Coran, Sunna, ijmāʿ et qiyās.":"القرآن والسنة والإجماع والقياس.",
+"Combien y a-t-il de statuts des actes ?":"كم عدد الأحكام التكليفية؟","Wājib, mandūb, mubāḥ, makrūh, ḥarām.":"الواجب والمندوب والمباح والمكروه والحرام.",
+"Quel statut pour un acte défendu ?":"ما حكم الفعل الممنوع؟","Ḥarām":"حرام","Mubāḥ":"مباح","Mandūb":"مندوب","Interdit = ḥarām.":"الممنوع هو الحرام.",
+"Comment s'appelle la petite ablution ?":"ما اسم الطهارة الصغرى؟","Tayammum":"التيمم","Le woudou' est la petite ablution.":"الوضوء هو الطهارة الصغرى.",
+"Jusqu'où lave-t-on les bras dans le woudou' ?":"إلى أين تُغسل اليدان في الوضوء؟","Aux coudes":"إلى المرفقين","Aux poignets":"إلى الرسغين","Aux épaules":"إلى الكتفين","Jusqu'aux coudes (5:6).":"إلى المرفقين (المائدة: ٦).",
+"Qu'est-ce qui rend le ghusl obligatoire ?":"ما الذي يوجب الغسل؟","La fin des menstrues":"انتهاء الحيض","Le sommeil léger":"النوم الخفيف","Boire de l'eau":"شرب الماء","Janāba, ḥayḍ et nifās.":"الجنابة والحيض والنفاس.",
+"Que dit le verset 2:222 ?":"ماذا تقول الآية ٢٢٢ من سورة البقرة؟","Allah aime ceux qui se purifient":"الله يحب المتطهرين","La pureté est facultative":"الطهارة اختيارية","Allah n'aime pas la propreté":"الله لا يحب النظافة","« Allah aime ceux qui se purifient. »":"«إن الله يحب التوابين ويحب المتطهرين».",
+"Combien de prières sont obligatoires par jour ?":"كم صلاة مفروضة في اليوم؟","Cinq prières.":"خمس صلوات.",
+"Combien de rak'at compte la prière du Fajr ?":"كم ركعة في صلاة الفجر؟","Deux rak'at.":"ركعتان.",
+"Laquelle est une condition de la prière ?":"أيّها شرط من شروط الصلاة؟","Se tourner vers la qibla":"استقبال القبلة","Le rukūʿ":"الركوع","Le sujūd":"السجود","Les deux autres sont des piliers.":"الآخران من الأركان.",
+"Que dit le verset 4:103 ?":"ماذا تقول الآية ١٠٣ من سورة النساء؟","La prière est prescrite à des heures déterminées":"الصلاة مفروضة في أوقات محددة","La prière n'a pas d'horaire":"الصلاة بلا وقت","La prière est facultative":"الصلاة اختيارية","Chaque prière a son temps.":"لكل صلاة وقتها.",
+"Quel est le taux de la zakat sur l'argent liquide ?":"ما مقدار زكاة النقود؟","2,5 %":"٢٫٥٪","10 %":"١٠٪","20 %":"٢٠٪","Un quart du dixième.":"ربع العشر.",
+"À quel moment commence le jeûne chaque jour ?":"متى يبدأ الصيام كل يوم؟","Au lever du Fajr":"عند طلوع الفجر","Au Dhuhr":"عند الظهر","Au Maghrib":"عند المغرب","Du Fajr jusqu'au coucher du soleil.":"من الفجر إلى غروب الشمس.",
+"Qu'est-ce qui rompt le jeûne ?":"ما الذي يُفطر الصائم؟","Boire volontairement":"الشرب عمدًا","Se laver":"الاغتسال","Dormir":"النوم","Manger ou boire volontairement.":"الأكل أو الشرب عمدًا.",
+"Que dit le verset 2:183 ?":"ماذا تقول الآية ١٨٣ من سورة البقرة؟","Le jeûne est prescrit pour atteindre la piété":"الصيام مفروض لتحصيل التقوى","Le jeûne est interdit":"الصيام ممنوع","Le jeûne est réservé aux prophètes":"الصيام خاص بالأنبياء","« …afin que vous atteigniez la piété. »":"«لعلكم تتقون».",
+"Combien de fois le hajj est-il obligatoire dans la vie ?":"كم مرة يجب الحج في العمر؟","Une fois":"مرة واحدة","Chaque année":"كل عام","Deux fois":"مرتين","Une fois, pour celui qui en est capable.":"مرة واحدة على المستطيع.",
+"Lequel est un pilier du hajj ?":"أيّها ركن من أركان الحج؟","La station à ʿArafa":"الوقوف بعرفة","La zakat":"الزكاة","Le jour de ʿArafa est le cœur du hajj.":"يوم عرفة هو لبّ الحج.",
+"Qu'est-ce qui est interdit dans les transactions ?":"ما المحرّم في المعاملات؟","Le ribā":"الربا","La vente honnête":"البيع الصادق","Le paiement à temps":"السداد في الوقت","L'intérêt est interdit.":"الفائدة الربوية محرّمة.",
+"Que dit le verset 2:275 ?":"ماذا تقول الآية ٢٧٥ من سورة البقرة؟","Allah a permis la vente et interdit le ribā":"أحل الله البيع وحرّم الربا","Le ribā est permis":"الربا جائز","La vente est interdite":"البيع محرّم","« Allah a rendu licite la vente et illicite le ribā. »":"«وأحل الله البيع وحرم الربا».",
+"Combien de zones principales d'articulation y a-t-il ?":"كم عدد مناطق المخارج الرئيسة؟","Cavité buccale, gorge, langue, lèvres, nez.":"الجوف والحلق واللسان والشفتان والخيشوم.",
+"Quelles lettres sortent de la gorge ?":"ما الحروف التي تخرج من الحلق؟","Les six lettres de la gorge.":"حروف الحلق الستة.",
+"Quelles lettres sortent des lèvres ?":"ما الحروف التي تخرج من الشفتين؟","ب م و ف sortent des lèvres.":"الباء والميم والواو والفاء من الشفتين.",
+"D'où provient la ghunna ?":"من أين تخرج الغنة؟","De la gorge":"من الحلق","Du nez (khayshoum)":"من الخيشوم","Des lèvres":"من الشفتين","La ghunna est un son nasal.":"الغنة صوت يخرج من الأنف.",
+"Associe chaque lettre à son point d'articulation.":"اربط كل حرف بمخرجه.","Gorge":"الحلق","Lèvres":"الشفتان","Langue":"اللسان","Nez":"الخيشوم",
+"Quelles sont les lettres de l'izhar (noun sakin) ?":"ما حروف الإظهار (النون الساكنة)؟","Quelles sont les lettres de l'idgham ?":"ما حروف الإدغام؟","Le mot-clé est « يرملون ».":"الكلمة الجامعة: «يرملون».",
+"Devant quelle lettre a lieu l'iqlab ?":"أمام أي حرف يقع الإقلاب؟","Le noun devient un mim caché devant ب.":"تُقلب النون ميمًا مخفاة قبل الباء.",
+"Combien de lettres pour l'ikhfa ?":"كم عدد حروف الإخفاء؟","15":"١٥","Les 15 lettres restantes.":"الحروف الخمسة عشر الباقية.",
+"Quelle règle du noun sakin / tanwin ?":"ما حكم النون الساكنة والتنوين؟","Izhar":"إظهار","Idgham avec ghunna":"إدغام بغنة","Idgham sans ghunna":"إدغام بلا غنة","Iqlab":"إقلاب","Ikhfa":"إخفاء",
+"Mim sakin devant ب : quelle règle ?":"الميم الساكنة قبل الباء: ما الحكم؟","Ikhfa shafawi":"إخفاء شفوي","Izhar shafawi":"إظهار شفوي","Idgham shafawi":"إدغام شفوي","Mim caché avec ghunna.":"ميم مخفاة بغنة.",
+"Mim sakin suivi d'un mim voyellé : quelle règle ?":"الميم الساكنة بعدها ميم متحركة: ما الحكم؟","Fusion avec ghunna.":"إدغام بغنة.",
+"Devant quelles lettres faut-il être attentif à l'izhar shafawi ?":"عند أي حرفين يجب الانتباه للإظهار الشفوي؟","و et ف":"الواو والفاء","Pour ne pas cacher le mim.":"لئلا تُخفى الميم.",
+"Durée de la ghunna sur ن ou م avec chadda ?":"ما مقدار الغنة في النون أو الميم المشددتين؟","Environ deux temps.":"قدر حركتين.",
+"Quelle règle du mim sakin ?":"ما حكم الميم الساكنة؟",
+"Durée du madd naturel ?":"ما مقدار المد الطبيعي؟","Lettre de madd sans hamza ni sukun.":"حرف مد بلا همز ولا سكون.",
+"Quel madd : lettre de madd + hamza dans le même mot ?":"أي مد: حرف مد ثم همزة في كلمة واحدة؟","Munfasil":"منفصل","Muttasil":"متصل","Lazim":"لازم","Exemple : جَآءَ, 4 à 5 temps.":"مثال: جَآءَ، ٤ إلى ٥ حركات.",
+"Durée du madd lazim ?":"ما مقدار المد اللازم؟","Six temps, obligatoire.":"ست حركات وجوبًا.",
+"Quel madd dans إِنَّآ أَعْطَيْنَٰكَ ?":"أي مد في «إِنَّآ أَعْطَيْنَٰكَ»؟","Naturel":"طبيعي","Madd en fin de mot, hamza au mot suivant.":"مد في آخر الكلمة وهمزة في أول التالية.",
+"Quel type de madd ?":"ما نوع المد؟","Arid lissukun":"عارض للسكون","ٱلْعَٰلَمِينَ (à l'arrêt)":"ٱلْعَٰلَمِينَ (عند الوقف)",
+"Quelles sont les lettres de la qalqalah ?":"ما حروف القلقلة؟","Mot-clé : « قطب جد ».":"الكلمة الجامعة: «قطب جد».",
+"Quand la qalqalah est-elle la plus marquée ?":"متى تكون القلقلة أقوى؟","Au milieu du mot":"في وسط الكلمة","À l'arrêt":"عند الوقف","Jamais":"أبدًا","À l'arrêt en fin de mot.":"عند الوقف في آخر الكلمة.",
+"Quelle lettre rebondit à l'arrêt sur أَحَدٌ ?":"أي حرف يُقلقل عند الوقف على «أَحَدٌ»؟","Le د porte la qalqalah.":"الدال فيها قلقلة.",
+"La lettre de qalqalah doit être…":"يجب أن يكون حرف القلقلة…","Sakin":"ساكنًا","Avec chadda uniquement":"مشددًا فقط","Toujours en début de mot":"دائمًا في أول الكلمة","Elle est sakin.":"يكون ساكنًا.",
+"Quelle lettre rebondit (qalqalah) à l'arrêt ?":"أي حرف يُقلقل عند الوقف؟",
+"Le ل du mot Allah après une kasra est…":"لام لفظ الجلالة بعد الكسر…","Épais":"مفخّمة","Fin":"مرقّقة","Après kasra : ترقيق.":"بعد الكسر: ترقيق.",
+"Le ل du mot Allah après fatha ou damma est…":"لام لفظ الجلالة بعد الفتح أو الضم…","Après fatha ou damma : تفخيم.":"بعد الفتح أو الضم: تفخيم.",
+"Le ر avec fatha ou damma est…":"الراء المفتوحة أو المضمومة…","Le ra voyellé fatha/damma est épais.":"الراء المفتوحة أو المضمومة مفخّمة.",
+"Le ر dans رِجَالٌ est…":"الراء في «رِجَالٌ»…","Il porte une kasra.":"لأنها مكسورة.",
+"Lam ou ra : épais ou fin ?":"اللام والراء: تفخيم أم ترقيق؟","قُلْ هُوَ ٱللَّهُ (ل)":"قُلْ هُوَ ٱللَّهُ (اللام)","لِلَّهِ (ل)":"لِلَّهِ (اللام)","رَبُّكَ (ر)":"رَبُّكَ (الراء)","رِجَالٌ (ر)":"رِجَالٌ (الراء)",
+"Que signifie le waqf ?":"ما معنى الوقف؟","Une prolongation":"مدّ","L'arrêt de la voix pour reprendre son souffle":"قطع الصوت عن الكلمة زمنًا يُتنفس فيه","Une fusion":"إدغام","C'est l'arrêt avec reprise du souffle.":"هو القطع مع التنفس.",
+"Que signifie ۚ ?":"ما معنى ۚ ؟","Arrêt permis":"وقف جائز","Ne pas s'arrêter":"لا يُوقف","Arrêt obligatoire":"وقف لازم","ج = جائز.":"الجيم = جائز.",
+"Que signifie ۙ (لا) ?":"ما معنى ۙ (لا)؟","« لا » : on ne s'arrête pas.":"«لا»: لا يُوقف عندها.",
+"Que signifie ۗ (صلى) ?":"ما معنى ۗ (صلى)؟","Enchaînement préférable":"الوصل أولى","Arrêt préférable":"وقف أولى",
+"Quelle est la signification du signe ?":"ما معنى العلامة؟"
+};
+const tr=s=>T[s]?`${s} <span class="arx" dir="rtl">${T[s]}</span>`:s;
+const tb=s=>T[s]?`${s}<span class="arb" dir="rtl">${T[s]}</span>`:s;
+const tp=s=>T[s]?`${s} / ${T[s]}`:s;
+const MSG=p=>p==100?"🌟 Excellent, ma cha Allah ! · ما شاء الله، ممتاز!":p>=60?"👍 Bien, relis les leçons ratées. · جيد، راجع الدروس التي أخطأت فيها.":"📖 Relis les leçons puis recommence. · راجع الدروس ثم أعد المحاولة.";
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=(k,v)=>{try{const o=+localStorage.getItem(k)||0;if(v>o)localStorage.setItem(k,v);return Math.max(o,v)}catch(e){return v}};
+const msg=p=>p==100?"🌟 Excellent, ma cha Allah !":p>=60?"👍 Bien, relis les leçons ratées.":"📖 Relis les leçons puis recommence.";
+function quiz(box,Q,key){
+ const qs=sh(Q);
+ box.innerHTML='<h3>📝 Test de connaissances du chapitre · <span dir="rtl">اختبار المعلومات في نهاية الباب</span></h3>'+qs.map((q,k)=>`<fieldset><legend>${k+1}. ${tb(q[0])}</legend>`+
+  sh(q[1].map((t,x)=>[t,x==q[2]])).map(o=>`<label><input type="radio" name="${key}_${k}" data-ok="${o[1]?1:0}"> ${tr(o[0])}</label>`).join('')+'<p class="why" hidden>'+tb(q[3])+'</p></fieldset>').join('')+
+  '<button class="go">Corriger · تصحيح</button><button class="alt rs">🔄 Recommencer · إعادة</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0,u=0;
+  box.querySelectorAll('fieldset').forEach(f=>{const c=f.querySelector('input:checked');
+   f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ko'));
+   if(!c)u++;else if(c.dataset.ok=='1'){s++;c.parentNode.classList.add('ok')}else c.parentNode.classList.add('ko');
+   f.querySelector('[data-ok="1"]').parentNode.classList.add('ok');f.querySelector('.why').hidden=false});
+  const p=Math.round(s/qs.length*100),b=best(key,p);
+  box.querySelector('.sc').innerHTML=`Résultat / النتيجة : ${s} / ${qs.length} (${p} %) — ${MSG(p)}${u?` (${u} sans réponse / بلا جواب)`:''}<br><small>Meilleur score / أفضل نتيجة : ${b} %</small>`};
+ box.querySelector('.rs').onclick=()=>quiz(box,Q,key);
+}
+function exo(box,E){
+ const [t,o,it]=E,items=sh(it);
+ box.innerHTML=`<h3>✍️ Exercice de la leçon · <span dir="rtl">تمرين الدرس</span></h3><p>${tb(t)}</p>`+items.map(x=>`<div class="it" data-a="${x[1]}"><span dir="auto">${tb(x[0])}</span><select><option value="">— choisir —</option>${o.map(v=>`<option value="${v}">${tp(v)}</option>`).join('')}</select></div>`).join('')+
+  '<button class="go">Corriger · تصحيح</button><button class="alt rs">🔄 Recommencer · إعادة</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0;
+  box.querySelectorAll('.it').forEach(d=>{const v=d.querySelector('select').value;d.classList.remove('ok','ko');d.querySelector('em')?.remove();
+   if(v==d.dataset.a){s++;d.classList.add('ok')}else{d.classList.add('ko');d.insertAdjacentHTML('beforeend',`<em>Réponse / الجواب : ${tr(d.dataset.a)}</em>`)}});
+  const p=Math.round(s/items.length*100);
+  box.querySelector('.sc').textContent=`Résultat / النتيجة : ${s} / ${items.length} (${p} %) — ${MSG(p)}`};
+ box.querySelector('.rs').onclick=()=>exo(box,E);
+}
+let nav='',out='';
+C.forEach((c,i)=>{
+ nav+=`<a href="#c${i}">${i+1}. ${c[1]}</a>`;
+ out+=`<section id="c${i}"><h2><span>${i+1}</span><i>${c[1]}</i><b dir="rtl">${c[0]}</b></h2>`;
+ c[2].forEach((l,j)=>{
+  out+=`<article><h3>${i+1}.${j+1} ${l[0]} · <span dir="rtl">${l[1]}</span></h3><p class="ar" dir="rtl">${l[2]}</p><p class="fr">${l[3]}</p>`+
+  `<div class="tb"><button class="tts" data-c="${i}" data-l="${j}" data-k="ar">🔊 Écouter en arabe</button><button class="tts" data-c="${i}" data-l="${j}" data-k="fr">🔊 Écouter en français</button></div>`;
+  l[4].forEach(v=>{out+=`<div class="ex"><div class="v" dir="rtl">${v[2]} <small>﴿${v[0]}:${v[1]}﴾</small></div><audio controls preload="none" src="${A(v[0],v[1])}"></audio></div>`});
+  out+=`<div class="ex2" data-c="${i}" data-l="${j}"></div></article>`;
+ });
+ out+=`<div class="qz" data-c="${i}"></div></section>`;
+});
+document.getElementById('nav').innerHTML=nav;
+document.getElementById('app').innerHTML=out;
+document.querySelectorAll('.ex2').forEach(b=>exo(b,C[b.dataset.c][2][b.dataset.l][5]));
+document.querySelectorAll('.qz').forEach(b=>quiz(b,C[b.dataset.c][3],'nh'+b.dataset.c));
+if(!('speechSynthesis' in window))document.querySelectorAll('.tb').forEach(t=>t.remove());
+document.addEventListener('click',e=>{const b=e.target.closest('.tts');if(!b)return;
+ const l=C[b.dataset.c][2][b.dataset.l],ar=b.dataset.k=='ar',u=new SpeechSynthesisUtterance((ar?l[2]:l[3].split('<br><br>')[0]).replace(/<[^>]*>/g,' '));
+ u.lang=ar?'ar-SA':'fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiqh – Institut islamique en ligne</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1b5e3b">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f3ea;color:#222;line-height:1.6}
+header{background:linear-gradient(135deg,#1b5e3b,#0f3d27);color:#fff;text-align:center;padding:22px 14px 26px}
+header .bar{display:flex;justify-content:space-between;max-width:900px;margin:0 auto 10px}
+header a{color:#f0d58a;text-decoration:none;font-weight:600}
+h1{margin:6px 0;font:700 2.2rem Amiri,serif}
+header p{margin:0;opacity:.9}
+nav{max-width:900px;margin:14px auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+nav a{background:#fff;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:4px 12px;font-size:.85rem;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:0 12px 30px}
+section{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#1b5e3b;color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:1.05rem}
+h2 span{background:#c9a24b;color:#1b5e3b;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:700}
+h2 b{font:700 1.4rem Amiri,serif;margin-inline-start:auto}
+h2 i{font-style:normal}
+article{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+.ar{font:400 1.3rem/2 Amiri,serif;margin:0 0 4px;color:#0f3d27}
+.fr{margin:0 0 10px}
+.ex{border-top:1px dashed #c9a24b;padding-top:10px;margin-top:10px}
+.v{font:400 1.9rem/2.3 Amiri,serif;text-align:center;background:#fbf8ee;border-radius:10px;padding:6px 10px}
+.v small{font-size:.9rem;color:#777}
+mark{background:none;color:#b8860b;font-weight:700;border-bottom:2px solid #c9a24b}
+.n{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem;margin:6px 0}
+.n span:first-child{font:400 1.1rem Amiri,serif}
+audio{width:100%;margin-top:4px}
+footer{text-align:center;font-size:.85rem;color:#666;padding:16px}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><a href="index.html">🏠 Accueil</a><a href="javascript:history.back()">↩ Retour</a></div>
+ <h1>علم الفقه · Fiqh</h1>
+ <p>Cours de fiqh : lis, écoute les textes et les versets, puis fais les exercices et les tests.</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Versets récités par Cheikh Mahmoud Khalil Al-Husary (everyayah.com) · lecture des textes par la voix de ton appareil · selon les écoles juridiques, certains détails peuvent varier</footer>
+<style>
+article h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.tb button{background:#fbf8ee;border:1px solid #c9a24b;color:#1b5e3b;border-radius:20px;padding:5px 12px;cursor:pointer}
+.qz,.ex2{background:#fff;border:2px solid #c9a24b;border-radius:12px;padding:14px 16px;margin-top:14px}
+.qz{margin-bottom:12px}.ex2{background:#fbf8ee}
+.qz h3,.ex2 h3{margin:0 0 8px;color:#1b5e3b;font-size:1.05rem}
+.qz fieldset{border:0;border-bottom:1px dashed #c9a24b;margin:0 0 10px;padding:0 0 8px}
+.qz legend{font-weight:600;padding:0 0 4px}
+.qz label{display:block;padding:3px 8px;border-radius:8px;cursor:pointer}
+.qz label.ok,.ex2 .ok{background:#d9f2e1}.qz label.ko,.ex2 .ko{background:#fbd9d9}
+.qz .why{font-size:.88rem;color:#555;margin:4px 0 0}
+.ex2 .it{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;margin-bottom:6px}
+.ex2 select{padding:5px;border-radius:8px;border:1px solid #c9a24b}
+.qz button,.ex2 button{background:#1b5e3b;color:#fff;border:0;border-radius:20px;padding:7px 16px;margin:6px 6px 0 0;cursor:pointer}
+.qz button.alt,.ex2 button.alt{background:#c9a24b;color:#1b5e3b}
+.sc{font-weight:700;margin-top:8px}
+.arx{font:400 1.15em Amiri,serif;color:#0f3d27;margin-inline-start:8px}
+.arb{display:block;font:400 1.15em Amiri,serif;color:#0f3d27}
+.ex2 em{margin-inline-start:8px;font-style:normal;font-size:.9rem}
+</style>
+<script>
+const A=(s,a)=>`https://everyayah.com/data/Husary_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const VF=["Vrai","Faux"];
+// chapitre : [titre ar, titre fr, leçons, test]
+// leçon : [titre fr, titre ar, texte ar, texte fr, versets [s,a,texte], exercice [consigne, options, [[énoncé, réponse]]]]
+// test : [question, options, index bonne réponse, explication]
+const C=[
+["مدخل إلى علم الفقه","Introduction au fiqh",[
+["Définition et sources du fiqh","تعريف الفقه ومصادره","الفقه هو العلم بالأحكام الشرعية العملية المستنبطة من أدلتها التفصيلية. ومصادره الأصلية: القرآن، والسنّة، والإجماع، والقياس.","Le fiqh est la science des règles pratiques de la loi islamique, déduites de leurs preuves détaillées. Ses sources principales sont le Coran, la Sunna, le consensus des savants (ijmāʿ) et l'analogie (qiyās).",
+ [[9,122,"لِّيَتَفَقَّهُوا۟ فِى ٱلدِّينِ"]],
+ ["Vrai ou faux ?",VF,[["Le Coran est la première source du fiqh.","Vrai"],["Le fiqh étudie uniquement la croyance.","Faux"],["Le qiyās (analogie) est une source du fiqh.","Vrai"]]]],
+["Les cinq statuts des actes","الأحكام الخمسة","الأحكام التكليفية خمسة: الواجب، والمندوب، والمباح، والمكروه، والحرام.","Les cinq statuts des actes : obligatoire (wājib), recommandé (mandūb), permis (mubāḥ), détestable (makrūh) et interdit (ḥarām).",
+ [],
+ ["Quel statut ?",["Obligatoire","Recommandé","Permis","Interdit"],[["La prière du Dhuhr.","Obligatoire"],["Le jeûne volontaire du lundi.","Recommandé"],["Boire de l'eau.","Permis"],["Consommer de l'alcool.","Interdit"]]]]
+],[
+["Qu'étudie le fiqh ?",["Les règles pratiques de la loi islamique","L'histoire des prophètes","La grammaire arabe"],0,"Le fiqh traite des actes : prière, jeûne, transactions…"],
+["Laquelle est une source du fiqh ?",["Le consensus (ijmāʿ)","Un rêve","Une opinion sans preuve"],0,"Coran, Sunna, ijmāʿ et qiyās."],
+["Combien y a-t-il de statuts des actes ?",["3","5","7"],1,"Wājib, mandūb, mubāḥ, makrūh, ḥarām."],
+["Quel statut pour un acte défendu ?",["Ḥarām","Mubāḥ","Mandūb"],0,"Interdit = ḥarām."]]],
+["الطهارة","La purification",[
+["Les obligations du woudou'","فرائض الوضوء","فرائض الوضوء: غسل الوجه، وغسل اليدين إلى المرفقين، ومسح الرأس، وغسل الرجلين إلى الكعبين، وقد ذكرها الله في سورة المائدة.","Les obligations du woudou' (petite ablution), citées dans la sourate Al-Mā'ida : laver le visage ; laver les mains et les avant-bras jusqu'aux coudes ; essuyer la tête ; laver les pieds jusqu'aux chevilles. Les écoles juridiques divergent sur certains détails (intention, ordre, continuité).",
+ [[5,6,"فَٱغْسِلُوا۟ وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى ٱلْمَرَافِقِ"]],
+ ["Obligation ou recommandé ?",["Obligation","Sunna / recommandé"],[["Laver le visage.","Obligation"],["Essuyer la tête.","Obligation"],["Utiliser le siwāk.","Sunna / recommandé"],["Laver les pieds jusqu'aux chevilles.","Obligation"]]]],
+["Ce qui annule le woudou'","نواقض الوضوء","من نواقض الوضوء: خروج البول أو الغائط أو الريح، والنوم الثقيل، وزوال العقل.","Parmi ce qui annule le woudou' : ce qui sort des voies naturelles (urine, selles, gaz), le sommeil profond et la perte de la raison (évanouissement, ivresse). Les écoles divergent sur d'autres cas.",
+ [],
+ ["Vrai ou faux ?",VF,[["Les gaz annulent le woudou'.","Vrai"],["Boire de l'eau annule le woudou'.","Faux"],["Le sommeil profond annule le woudou'.","Vrai"]]]],
+["Le ghusl (grande ablution)","الغسل","الغسل واجب من الجنابة ومن الحيض والنفاس، وفيه تعميم الجسد كله بالماء مع النية.","Le ghusl est obligatoire après l'état de janāba (rapport conjugal ou éjaculation), après les menstrues (ḥayḍ) et les lochies (nifās). Il consiste à laver tout le corps avec l'intention.",
+ [[2,222,"وَيُحِبُّ ٱلْمُتَطَهِّرِينَ"]],
+ ["Ghusl ou woudou' ?",["Ghusl","Woudou'"],[["Après la fin des règles.","Ghusl"],["Après avoir uriné.","Woudou'"],["Après un rapport conjugal.","Ghusl"],["Après un sommeil profond.","Woudou'"]]]]
+],[
+["Comment s'appelle la petite ablution ?",["Woudou'","Ghusl","Tayammum"],0,"Le woudou' est la petite ablution."],
+["Jusqu'où lave-t-on les bras dans le woudou' ?",["Aux coudes","Aux poignets","Aux épaules"],0,"Jusqu'aux coudes (5:6)."],
+["Qu'est-ce qui rend le ghusl obligatoire ?",["La fin des menstrues","Le sommeil léger","Boire de l'eau"],0,"Janāba, ḥayḍ et nifās."],
+["Que dit le verset 2:222 ?",["Allah aime ceux qui se purifient","La pureté est facultative","Allah n'aime pas la propreté"],0,"« Allah aime ceux qui se purifient. »"]]],
+["الصلاة","La prière",[
+["Les cinq prières","الصلوات الخمس","الصلوات المفروضة خمس في اليوم والليلة: الفجر ركعتان، والظهر أربع، والعصر أربع، والمغرب ثلاث، والعشاء أربع.","Cinq prières sont obligatoires chaque jour : Fajr (2 rak'at), Dhuhr (4), ʿAṣr (4), Maghrib (3) et ʿIshā' (4). Chacune a un temps précis.",
+ [[4,103,"إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا"]],
+ ["Combien de rak'at ?",["2","3","4"],[["Fajr","2"],["Maghrib","3"],["Dhuhr","4"],["ʿIshā'","4"]]]],
+["Conditions et piliers de la prière","شروط الصلاة وأركانها","من شروط الصلاة: الإسلام، والطهارة، وستر العورة، واستقبال القبلة، ودخول الوقت. ومن أركانها: تكبيرة الإحرام، والقيام، وقراءة الفاتحة، والركوع، والسجود، والتشهد الأخير، والتسليم.","Conditions : être musulman, la pureté, couvrir l'ʿawra, faire face à la qibla, l'entrée du temps. Piliers : le takbīr d'ouverture, la station debout, la récitation d'Al-Fātiḥa, le rukūʿ, le sujūd, le dernier tashahhud, le salām. Les écoles divergent sur certains détails de la liste.",
+ [[2,43,"وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ"]],
+ ["Condition ou pilier ?",["Condition (avant la prière)","Pilier (dans la prière)"],[["Se tourner vers la qibla.","Condition (avant la prière)"],["Le sujūd (prosternation).","Pilier (dans la prière)"],["Être en état de pureté.","Condition (avant la prière)"],["Le takbīr d'ouverture.","Pilier (dans la prière)"]]]]
+],[
+["Combien de prières sont obligatoires par jour ?",["3","5","6"],1,"Cinq prières."],
+["Combien de rak'at compte la prière du Fajr ?",["2","3","4"],0,"Deux rak'at."],
+["Laquelle est une condition de la prière ?",["Se tourner vers la qibla","Le rukūʿ","Le sujūd"],0,"Les deux autres sont des piliers."],
+["Que dit le verset 4:103 ?",["La prière est prescrite à des heures déterminées","La prière n'a pas d'horaire","La prière est facultative"],0,"Chaque prière a son temps."]]],
+["الزكاة والصيام","La zakat et le jeûne",[
+["La zakat","الزكاة","الزكاة ركن من أركان الإسلام، وهي حقّ واجب في المال إذا بلغ النصاب وحال عليه الحول، ومقدارها في الذهب والفضة والنقود ربع العشر أي اثنان ونصف في المئة.","La zakat est un pilier de l'islam : un droit obligatoire sur la richesse qui atteint le nisāb (seuil) et reste en possession pendant une année lunaire. Pour l'or, l'argent et l'argent liquide, elle est de 2,5 %. Elle est donnée aux huit catégories citées dans la sourate At-Tawba (pauvres, nécessiteux, etc.).",
+ [[9,60,"إِنَّمَا ٱلصَّدَقَٰتُ لِلْفُقَرَآءِ وَٱلْمَسَٰكِينِ"]],
+ ["Vrai ou faux ?",VF,[["La zakat sur l'argent liquide est de 2,5 %.","Vrai"],["La zakat est due même si la richesse est sous le seuil.","Faux"],["Les pauvres font partie des bénéficiaires.","Vrai"]]]],
+["Le jeûne du Ramadan","صيام رمضان","صيام رمضان ركن من أركان الإسلام، يبدأ من طلوع الفجر إلى غروب الشمس مع النية. ومن مفطراته: الأكل والشرب عمدًا والجماع.","Le jeûne du Ramadan est un pilier de l'islam : on s'abstient du lever du Fajr au coucher du soleil, avec l'intention. Il est rompu notamment par le fait de manger ou boire volontairement et par les rapports conjugaux. Le voyageur et le malade peuvent rattraper les jours manqués plus tard.",
+ [[2,183,"يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ"]],
+ ["Vrai ou faux ?",VF,[["Le jeûne commence au lever du Fajr.","Vrai"],["Manger par oubli annule le jeûne.","Faux"],["Le jeûne se termine au coucher du soleil.","Vrai"]]]]
+],[
+["Quel est le taux de la zakat sur l'argent liquide ?",["2,5 %","10 %","20 %"],0,"Un quart du dixième."],
+["À quel moment commence le jeûne chaque jour ?",["Au lever du Fajr","Au Dhuhr","Au Maghrib"],0,"Du Fajr jusqu'au coucher du soleil."],
+["Qu'est-ce qui rompt le jeûne ?",["Boire volontairement","Se laver","Dormir"],0,"Manger ou boire volontairement."],
+["Que dit le verset 2:183 ?",["Le jeûne est prescrit pour atteindre la piété","Le jeûne est interdit","Le jeûne est réservé aux prophètes"],0,"« …afin que vous atteigniez la piété. »"]]],
+["الحج والمعاملات","Le pèlerinage et les transactions",[
+["Le hajj","الحج","الحج فرض على المسلم البالغ العاقل القادر مرة في العمر، ومن أركانه: الإحرام، والوقوف بعرفة، وطواف الإفاضة، والسعي عند الجمهور.","Le hajj est obligatoire une fois dans la vie pour le musulman pubère, sain d'esprit et capable (santé et moyens). Ses piliers : l'iḥrām, la station à ʿArafa, le ṭawāf al-ifāḍa et le saʿy (selon la majorité des savants).",
+ [[3,97,"وَلِلَّهِ عَلَى ٱلنَّاسِ حِجُّ ٱلْبَيْتِ مَنِ ٱسْتَطَاعَ إِلَيْهِ سَبِيلًا"]],
+ ["Vrai ou faux ?",VF,[["Le hajj est obligatoire une fois dans la vie pour celui qui en est capable.","Vrai"],["La station à ʿArafa est un pilier du hajj.","Vrai"],["Le hajj est obligatoire chaque année.","Faux"]]]],
+["Les transactions : permis et interdit","البيوع والمعاملات","الأصل في البيع الحِلّ، وقد حرّم الله الربا والغشّ والغرر الفاحش، وأمر بالصدق والأمانة في التعامل.","En principe, la vente est permise. Allah a interdit l'intérêt (ribā), la tromperie et l'incertitude excessive (gharar), et ordonne l'honnêteté et la loyauté dans les transactions.",
+ [[2,275,"وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟"]],
+ ["Permis ou interdit ?",["Permis","Interdit"],[["Une vente honnête et consentie.","Permis"],["Prêter de l'argent à intérêt (ribā).","Interdit"],["Cacher un défaut de la marchandise.","Interdit"]]]]
+],[
+["Combien de fois le hajj est-il obligatoire dans la vie ?",["Une fois","Chaque année","Deux fois"],0,"Une fois, pour celui qui en est capable."],
+["Lequel est un pilier du hajj ?",["La station à ʿArafa","La zakat","Le jeûne"],0,"Le jour de ʿArafa est le cœur du hajj."],
+["Qu'est-ce qui est interdit dans les transactions ?",["Le ribā","La vente honnête","Le paiement à temps"],0,"L'intérêt est interdit."],
+["Que dit le verset 2:275 ?",["Allah a permis la vente et interdit le ribā","Le ribā est permis","La vente est interdite"],0,"« Allah a rendu licite la vente et illicite le ribā. »"]]]
+];
+const T={
+"Vrai":"صحيح","Faux":"خطأ","Vrai ou faux ?":"صحيح أم خطأ؟",
+"2":"٢","3":"٣","4":"٤","5":"٥","6":"٦","7":"٧","1 temps":"حركة واحدة","2 temps":"حركتان","4 temps":"أربع حركات","6 temps":"ست حركات","4 à 5 temps":"٤ إلى ٥ حركات",
+"Le tawhid consiste à adorer Allah seul.":"التوحيد هو إفراد الله وحده بالعبادة.",
+"Le tawhid signifie croire en plusieurs divinités.":"التوحيد يعني الإيمان بآلهة متعددة.",
+"Le mot tawhid vient de l'idée de « rendre unique ».":"كلمة التوحيد مأخوذة من معنى «جعل الشيء واحدًا».",
+"Tous les prophètes ont appelé au tawhid.":"جميع الأنبياء دعوا إلى التوحيد.",
+"Les hommes ont été créés pour accumuler des richesses.":"خُلق الناس لجمع الأموال.",
+"Le message des prophètes diffère sur le tawhid.":"رسالة الأنبياء مختلفة في التوحيد.",
+"Allah seul est le Créateur.":"الله وحده هو الخالق.",
+"Quelqu'un d'autre qu'Allah peut donner la vie par lui-même.":"يمكن لغير الله أن يُحيي بنفسه.",
+"Ce tawhid concerne la gestion de l'univers par Allah seul.":"هذا التوحيد يتعلق بتدبير الله وحده لشؤون الكون.",
+"Conforme ou contraire au tawhid ?":"موافق للتوحيد أم مخالف له؟","Conforme au tawhid":"موافق للتوحيد","Contraire au tawhid":"مخالف للتوحيد",
+"Adresser sa prière uniquement à Allah.":"توجيه الدعاء والصلاة إلى الله وحده.",
+"Invoquer un défunt pour qu'il exauce un souhait.":"دعاء الميت لتحقيق حاجة.",
+"S'en remettre à Allah (tawakkul).":"التوكل على الله.",
+"Quelle erreur est décrite ?":"ما الخطأ الموصوف؟","Taḥrīf":"التحريف","Taʿṭīl":"التعطيل","Takyīf":"التكييف","Tamthīl":"التمثيل",
+"Déformer le sens d'un attribut d'Allah.":"تحريف معنى صفة من صفات الله.",
+"Nier un attribut qu'Allah S'est donné.":"إنكار صفة أثبتها الله لنفسه.",
+"Décrire la manière dont est un attribut d'Allah.":"تحديد كيفية صفة من صفات الله.",
+"Dire qu'Allah ressemble à Sa création.":"القول بأن الله يشبه خلقه.",
+"Le shirk est le plus grand péché.":"الشرك أعظم الذنوب.",
+"Allah pardonne le shirk à celui qui meurt dessus sans repentir.":"الله يغفر الشرك لمن مات عليه دون توبة.",
+"Prier un autre qu'Allah est du shirk.":"دعاء غير الله شرك.",
+"Majeur ou mineur ?":"أكبر أم أصغر؟","Shirk majeur":"شرك أكبر","Shirk mineur":"شرك أصغر",
+"Invoquer un autre qu'Allah.":"دعاء غير الله.","L'ostentation (riyā') dans l'adoration.":"الرياء في العبادة.","Adorer une idole.":"عبادة الصنم.","Adorer une idole":"عبادة الصنم",
+"Il y a six piliers de la foi.":"أركان الإيمان ستة.",
+"Croire au destin ne fait pas partie des piliers.":"الإيمان بالقدر ليس من أركان الإيمان.",
+"Croire aux anges fait partie des piliers.":"الإيمان بالملائكة من أركان الإيمان.",
+"Quel degré du destin ?":"أي مرتبة من مراتب القدر؟","Science":"العلم","Écriture":"الكتابة","Volonté":"المشيئة","Création":"الخلق",
+"Allah sait tout ce qui sera.":"الله يعلم كل ما سيكون.","Tout est consigné dans la Tablette préservée.":"كل شيء مكتوب في اللوح المحفوظ.",
+"Rien n'arrive sans la volonté d'Allah.":"لا يحدث شيء إلا بمشيئة الله.","Allah crée les actes et les créatures.":"الله خالق الأفعال والمخلوقات.",
+"Négation ou affirmation ?":"نفي أم إثبات؟","Négation (nafy)":"نفي","Affirmation (ithbāt)":"إثبات",
+"« Lā ilāha » : il n'y a aucune divinité.":"«لا إله»: لا معبود بحق.","« Illā Allāh » : sauf Allah.":"«إلا الله»: إلا الله وحده.",
+"Quel est le sens du mot tawhid ?":"ما معنى كلمة التوحيد؟","Affirmer l'unicité d'Allah":"إثبات وحدانية الله","Prier cinq fois par jour":"الصلاة خمس مرات في اليوم","Jeûner le Ramadan":"صيام رمضان","Tawhid = affirmer qu'Allah est Unique.":"التوحيد: إثبات أن الله واحد.",
+"Pourquoi Allah a-t-Il créé les hommes et les djinns ?":"لماذا خلق الله الإنس والجن؟","Pour L'adorer":"لعبادته","Pour le commerce":"للتجارة","Pour voyager":"للسفر","Sourate 51, verset 56.":"سورة الذاريات، الآية ٥٦.",
+"Quel est le thème de la sourate Al-Ikhlāṣ ?":"ما موضوع سورة الإخلاص؟","Le jeûne":"الصيام","L'unicité d'Allah":"وحدانية الله","L'héritage":"الميراث","« Dis : Il est Allah, Unique. »":"«قل هو الله أحد».",
+"Quel est l'appel commun de tous les prophètes ?":"ما الدعوة المشتركة لجميع الأنبياء؟","Adorer Allah seul":"عبادة الله وحده","Construire des villes":"بناء المدن","Faire la guerre":"الحرب","Sourate 21, verset 25.":"سورة الأنبياء، الآية ٢٥.",
+"Combien y a-t-il de catégories de tawhid ?":"كم أقسام التوحيد؟","Rubūbiyya, ulūhiyya, asmā' wa ṣifāt.":"الربوبية والألوهية والأسماء والصفات.",
+"Quelle catégorie consiste à croire qu'Allah seul est Créateur ?":"أي قسم يعني الإيمان بأن الله وحده الخالق؟","Rubūbiyya":"الربوبية","Ulūhiyya":"الألوهية","Asmā' wa ṣifāt":"الأسماء والصفات","C'est le tawhid de la seigneurie.":"هو توحيد الربوبية.",
+"Quelle catégorie consiste à adorer Allah seul ?":"أي قسم يعني إفراد الله بالعبادة؟","C'est le tawhid de l'adoration.":"هو توحيد الألوهية.",
+"Que dit le verset 42:11 ?":"ماذا يقول الله في الآية ١١ من سورة الشورى؟","Rien ne Lui est semblable":"ليس كمثله شيء","Il ressemble à Sa création":"هو يشبه خلقه","Il n'a pas d'attributs":"ليس له صفات","« Il n'y a rien qui Lui ressemble. »":"«ليس كمثله شيء».",
+"Que signifie le shirk ?":"ما معنى الشرك؟","Détourner l'adoration vers un autre qu'Allah":"صرف العبادة لغير الله","Oublier une prière":"نسيان صلاة","Retarder le jeûne":"تأخير الصيام","C'est associer à Allah dans l'adoration.":"هو الإشراك مع الله في العبادة.",
+"Combien y a-t-il de types de shirk ?":"كم أنواع الشرك؟","Majeur et mineur.":"أكبر وأصغر.",
+"Quel est un exemple de shirk mineur ?":"ما مثال الشرك الأصغر؟","L'ostentation (riyā')":"الرياء","Invoquer les morts":"دعاء الأموات","Les deux autres sont du shirk majeur.":"الآخران من الشرك الأكبر.",
+"Que dit le verset 31:13 ?":"ماذا تقول الآية ١٣ من سورة لقمان؟","Le shirk est une grande injustice":"الشرك ظلم عظيم","Le shirk est permis":"الشرك جائز","Le shirk est léger":"الشرك أمر هيّن","« Le shirk est une injustice énorme. »":"«إن الشرك لظلم عظيم».",
+"Combien y a-t-il de piliers de la foi ?":"كم أركان الإيمان؟","Six piliers.":"ستة أركان.",
+"Lequel n'est pas un pilier de la foi ?":"أيّها ليس من أركان الإيمان؟","Le Jour dernier":"اليوم الآخر","Le destin":"القدر","Le pèlerinage":"الحج","Le pèlerinage est un pilier de l'islam.":"الحج من أركان الإسلام.",
+"Combien y a-t-il de degrés dans la foi au destin ?":"كم مراتب الإيمان بالقدر؟","Science, écriture, volonté, création.":"العلم والكتابة والمشيئة والخلق.",
+"Que dit le verset 54:49 ?":"ماذا تقول الآية ٤٩ من سورة القمر؟","Tout a été créé avec une mesure décrétée":"كل شيء خُلق بقدر","Le destin n'existe pas":"القدر غير موجود","L'homme crée tout seul":"الإنسان يخلق وحده","« Nous avons créé toute chose avec mesure. »":"«إنا كل شيء خلقناه بقدر».",
+"Que signifie lā ilāha illā Allāh ?":"ما معنى لا إله إلا الله؟","Nul n'est digne d'adoration sauf Allah":"لا معبود بحق إلا الله","Allah est grand":"الله أكبر","Allah pardonne":"الله يغفر","C'est le sens de la profession de foi.":"هذا معنى كلمة التوحيد.",
+"Quelle partie est la négation ?":"أي جزء هو النفي؟","Lā ilāha":"لا إله","Illā Allāh":"إلا الله","Elle nie toute divinité autre.":"تنفي كل إله غيره.",
+"Quelle partie est l'affirmation ?":"أي جزء هو الإثبات؟","Elle affirme qu'Allah seul est adoré.":"تثبت أن الله وحده المعبود.",
+"Cette parole est…":"هذه الكلمة هي…","Le fondement de l'islam":"أساس الإسلام","Une invocation facultative":"دعاء اختياري","Un pilier du pèlerinage":"ركن من أركان الحج","Elle est le fondement de la religion.":"هي أساس الدين.",
+"Le Coran est la première source du fiqh.":"القرآن هو المصدر الأول للفقه.","Le fiqh étudie uniquement la croyance.":"الفقه يدرس العقيدة فقط.","Le qiyās (analogie) est une source du fiqh.":"القياس مصدر من مصادر الفقه.",
+"Quel statut ?":"ما الحكم؟","Obligatoire":"واجب","Recommandé":"مندوب","Permis":"مباح","Interdit":"حرام",
+"La prière du Dhuhr.":"صلاة الظهر.","Le jeûne volontaire du lundi.":"صيام يوم الاثنين تطوعًا.","Boire de l'eau.":"شرب الماء.","Consommer de l'alcool.":"شرب الخمر.",
+"Obligation ou recommandé ?":"فرض أم سنة؟","Obligation":"فرض","Sunna / recommandé":"سنة / مستحب",
+"Laver le visage.":"غسل الوجه.","Essuyer la tête.":"مسح الرأس.","Utiliser le siwāk.":"استعمال السواك.","Laver les pieds jusqu'aux chevilles.":"غسل الرجلين إلى الكعبين.",
+"Les gaz annulent le woudou'.":"الريح تنقض الوضوء.","Boire de l'eau annule le woudou'.":"شرب الماء ينقض الوضوء.","Le sommeil profond annule le woudou'.":"النوم الثقيل ينقض الوضوء.",
+"Ghusl ou woudou' ?":"غسل أم وضوء؟","Ghusl":"الغسل","Woudou'":"الوضوء",
+"Après la fin des règles.":"بعد انتهاء الحيض.","Après avoir uriné.":"بعد البول.","Après un rapport conjugal.":"بعد الجماع.","Après un sommeil profond.":"بعد النوم الثقيل.",
+"Combien de rak'at ?":"كم عدد الركعات؟","Fajr":"الفجر","Maghrib":"المغرب","Dhuhr":"الظهر","ʿIshā'":"العشاء",
+"Condition ou pilier ?":"شرط أم ركن؟","Condition (avant la prière)":"شرط (قبل الصلاة)","Pilier (dans la prière)":"ركن (داخل الصلاة)",
+"Se tourner vers la qibla.":"استقبال القبلة.","Le sujūd (prosternation).":"السجود.","Être en état de pureté.":"الطهارة.","Le takbīr d'ouverture.":"تكبيرة الإحرام.",
+"La zakat sur l'argent liquide est de 2,5 %.":"زكاة النقود ٢٫٥٪.","La zakat est due même si la richesse est sous le seuil.":"الزكاة واجبة ولو كان المال دون النصاب.","Les pauvres font partie des bénéficiaires.":"الفقراء من مستحقي الزكاة.",
+"Le jeûne commence au lever du Fajr.":"يبدأ الصيام من طلوع الفجر.","Manger par oubli annule le jeûne.":"الأكل نسيانًا يبطل الصيام.","Le jeûne se termine au coucher du soleil.":"ينتهي الصيام بغروب الشمس.",
+"Le hajj est obligatoire une fois dans la vie pour celui qui en est capable.":"الحج فرض مرة في العمر على المستطيع.","La station à ʿArafa est un pilier du hajj.":"الوقوف بعرفة ركن من أركان الحج.","Le hajj est obligatoire chaque année.":"الحج واجب كل عام.",
+"Permis ou interdit ?":"مباح أم محرّم؟","Une vente honnête et consentie.":"بيع صادق عن تراضٍ.","Prêter de l'argent à intérêt (ribā).":"الإقراض بفائدة (الربا).","Cacher un défaut de la marchandise.":"إخفاء عيب في السلعة.",
+"Qu'étudie le fiqh ?":"ماذا يدرس علم الفقه؟","Les règles pratiques de la loi islamique":"الأحكام العملية في الشريعة الإسلامية","L'histoire des prophètes":"قصص الأنبياء","La grammaire arabe":"قواعد اللغة العربية","Le fiqh traite des actes : prière, jeûne, transactions…":"الفقه يبحث في الأعمال: الصلاة والصيام والمعاملات…",
+"Laquelle est une source du fiqh ?":"أيّها مصدر من مصادر الفقه؟","Le consensus (ijmāʿ)":"الإجماع","Un rêve":"حلم","Une opinion sans preuve":"رأي بلا دليل","Coran, Sunna, ijmāʿ et qiyās.":"القرآن والسنة والإجماع والقياس.",
+"Combien y a-t-il de statuts des actes ?":"كم عدد الأحكام التكليفية؟","Wājib, mandūb, mubāḥ, makrūh, ḥarām.":"الواجب والمندوب والمباح والمكروه والحرام.",
+"Quel statut pour un acte défendu ?":"ما حكم الفعل الممنوع؟","Ḥarām":"حرام","Mubāḥ":"مباح","Mandūb":"مندوب","Interdit = ḥarām.":"الممنوع هو الحرام.",
+"Comment s'appelle la petite ablution ?":"ما اسم الطهارة الصغرى؟","Tayammum":"التيمم","Le woudou' est la petite ablution.":"الوضوء هو الطهارة الصغرى.",
+"Jusqu'où lave-t-on les bras dans le woudou' ?":"إلى أين تُغسل اليدان في الوضوء؟","Aux coudes":"إلى المرفقين","Aux poignets":"إلى الرسغين","Aux épaules":"إلى الكتفين","Jusqu'aux coudes (5:6).":"إلى المرفقين (المائدة: ٦).",
+"Qu'est-ce qui rend le ghusl obligatoire ?":"ما الذي يوجب الغسل؟","La fin des menstrues":"انتهاء الحيض","Le sommeil léger":"النوم الخفيف","Boire de l'eau":"شرب الماء","Janāba, ḥayḍ et nifās.":"الجنابة والحيض والنفاس.",
+"Que dit le verset 2:222 ?":"ماذا تقول الآية ٢٢٢ من سورة البقرة؟","Allah aime ceux qui se purifient":"الله يحب المتطهرين","La pureté est facultative":"الطهارة اختيارية","Allah n'aime pas la propreté":"الله لا يحب النظافة","« Allah aime ceux qui se purifient. »":"«إن الله يحب التوابين ويحب المتطهرين».",
+"Combien de prières sont obligatoires par jour ?":"كم صلاة مفروضة في اليوم؟","Cinq prières.":"خمس صلوات.",
+"Combien de rak'at compte la prière du Fajr ?":"كم ركعة في صلاة الفجر؟","Deux rak'at.":"ركعتان.",
+"Laquelle est une condition de la prière ?":"أيّها شرط من شروط الصلاة؟","Se tourner vers la qibla":"استقبال القبلة","Le rukūʿ":"الركوع","Le sujūd":"السجود","Les deux autres sont des piliers.":"الآخران من الأركان.",
+"Que dit le verset 4:103 ?":"ماذا تقول الآية ١٠٣ من سورة النساء؟","La prière est prescrite à des heures déterminées":"الصلاة مفروضة في أوقات محددة","La prière n'a pas d'horaire":"الصلاة بلا وقت","La prière est facultative":"الصلاة اختيارية","Chaque prière a son temps.":"لكل صلاة وقتها.",
+"Quel est le taux de la zakat sur l'argent liquide ?":"ما مقدار زكاة النقود؟","2,5 %":"٢٫٥٪","10 %":"١٠٪","20 %":"٢٠٪","Un quart du dixième.":"ربع العشر.",
+"À quel moment commence le jeûne chaque jour ?":"متى يبدأ الصيام كل يوم؟","Au lever du Fajr":"عند طلوع الفجر","Au Dhuhr":"عند الظهر","Au Maghrib":"عند المغرب","Du Fajr jusqu'au coucher du soleil.":"من الفجر إلى غروب الشمس.",
+"Qu'est-ce qui rompt le jeûne ?":"ما الذي يُفطر الصائم؟","Boire volontairement":"الشرب عمدًا","Se laver":"الاغتسال","Dormir":"النوم","Manger ou boire volontairement.":"الأكل أو الشرب عمدًا.",
+"Que dit le verset 2:183 ?":"ماذا تقول الآية ١٨٣ من سورة البقرة؟","Le jeûne est prescrit pour atteindre la piété":"الصيام مفروض لتحصيل التقوى","Le jeûne est interdit":"الصيام ممنوع","Le jeûne est réservé aux prophètes":"الصيام خاص بالأنبياء","« …afin que vous atteigniez la piété. »":"«لعلكم تتقون».",
+"Combien de fois le hajj est-il obligatoire dans la vie ?":"كم مرة يجب الحج في العمر؟","Une fois":"مرة واحدة","Chaque année":"كل عام","Deux fois":"مرتين","Une fois, pour celui qui en est capable.":"مرة واحدة على المستطيع.",
+"Lequel est un pilier du hajj ?":"أيّها ركن من أركان الحج؟","La station à ʿArafa":"الوقوف بعرفة","La zakat":"الزكاة","Le jour de ʿArafa est le cœur du hajj.":"يوم عرفة هو لبّ الحج.",
+"Qu'est-ce qui est interdit dans les transactions ?":"ما المحرّم في المعاملات؟","Le ribā":"الربا","La vente honnête":"البيع الصادق","Le paiement à temps":"السداد في الوقت","L'intérêt est interdit.":"الفائدة الربوية محرّمة.",
+"Que dit le verset 2:275 ?":"ماذا تقول الآية ٢٧٥ من سورة البقرة؟","Allah a permis la vente et interdit le ribā":"أحل الله البيع وحرّم الربا","Le ribā est permis":"الربا جائز","La vente est interdite":"البيع محرّم","« Allah a rendu licite la vente et illicite le ribā. »":"«وأحل الله البيع وحرم الربا».",
+"Combien de zones principales d'articulation y a-t-il ?":"كم عدد مناطق المخارج الرئيسة؟","Cavité buccale, gorge, langue, lèvres, nez.":"الجوف والحلق واللسان والشفتان والخيشوم.",
+"Quelles lettres sortent de la gorge ?":"ما الحروف التي تخرج من الحلق؟","Les six lettres de la gorge.":"حروف الحلق الستة.",
+"Quelles lettres sortent des lèvres ?":"ما الحروف التي تخرج من الشفتين؟","ب م و ف sortent des lèvres.":"الباء والميم والواو والفاء من الشفتين.",
+"D'où provient la ghunna ?":"من أين تخرج الغنة؟","De la gorge":"من الحلق","Du nez (khayshoum)":"من الخيشوم","Des lèvres":"من الشفتين","La ghunna est un son nasal.":"الغنة صوت يخرج من الأنف.",
+"Associe chaque lettre à son point d'articulation.":"اربط كل حرف بمخرجه.","Gorge":"الحلق","Lèvres":"الشفتان","Langue":"اللسان","Nez":"الخيشوم",
+"Quelles sont les lettres de l'izhar (noun sakin) ?":"ما حروف الإظهار (النون الساكنة)؟","Quelles sont les lettres de l'idgham ?":"ما حروف الإدغام؟","Le mot-clé est « يرملون ».":"الكلمة الجامعة: «يرملون».",
+"Devant quelle lettre a lieu l'iqlab ?":"أمام أي حرف يقع الإقلاب؟","Le noun devient un mim caché devant ب.":"تُقلب النون ميمًا مخفاة قبل الباء.",
+"Combien de lettres pour l'ikhfa ?":"كم عدد حروف الإخفاء؟","15":"١٥","Les 15 lettres restantes.":"الحروف الخمسة عشر الباقية.",
+"Quelle règle du noun sakin / tanwin ?":"ما حكم النون الساكنة والتنوين؟","Izhar":"إظهار","Idgham avec ghunna":"إدغام بغنة","Idgham sans ghunna":"إدغام بلا غنة","Iqlab":"إقلاب","Ikhfa":"إخفاء",
+"Mim sakin devant ب : quelle règle ?":"الميم الساكنة قبل الباء: ما الحكم؟","Ikhfa shafawi":"إخفاء شفوي","Izhar shafawi":"إظهار شفوي","Idgham shafawi":"إدغام شفوي","Mim caché avec ghunna.":"ميم مخفاة بغنة.",
+"Mim sakin suivi d'un mim voyellé : quelle règle ?":"الميم الساكنة بعدها ميم متحركة: ما الحكم؟","Fusion avec ghunna.":"إدغام بغنة.",
+"Devant quelles lettres faut-il être attentif à l'izhar shafawi ?":"عند أي حرفين يجب الانتباه للإظهار الشفوي؟","و et ف":"الواو والفاء","Pour ne pas cacher le mim.":"لئلا تُخفى الميم.",
+"Durée de la ghunna sur ن ou م avec chadda ?":"ما مقدار الغنة في النون أو الميم المشددتين؟","Environ deux temps.":"قدر حركتين.",
+"Quelle règle du mim sakin ?":"ما حكم الميم الساكنة؟",
+"Durée du madd naturel ?":"ما مقدار المد الطبيعي؟","Lettre de madd sans hamza ni sukun.":"حرف مد بلا همز ولا سكون.",
+"Quel madd : lettre de madd + hamza dans le même mot ?":"أي مد: حرف مد ثم همزة في كلمة واحدة؟","Munfasil":"منفصل","Muttasil":"متصل","Lazim":"لازم","Exemple : جَآءَ, 4 à 5 temps.":"مثال: جَآءَ، ٤ إلى ٥ حركات.",
+"Durée du madd lazim ?":"ما مقدار المد اللازم؟","Six temps, obligatoire.":"ست حركات وجوبًا.",
+"Quel madd dans إِنَّآ أَعْطَيْنَٰكَ ?":"أي مد في «إِنَّآ أَعْطَيْنَٰكَ»؟","Naturel":"طبيعي","Madd en fin de mot, hamza au mot suivant.":"مد في آخر الكلمة وهمزة في أول التالية.",
+"Quel type de madd ?":"ما نوع المد؟","Arid lissukun":"عارض للسكون","ٱلْعَٰلَمِينَ (à l'arrêt)":"ٱلْعَٰلَمِينَ (عند الوقف)",
+"Quelles sont les lettres de la qalqalah ?":"ما حروف القلقلة؟","Mot-clé : « قطب جد ».":"الكلمة الجامعة: «قطب جد».",
+"Quand la qalqalah est-elle la plus marquée ?":"متى تكون القلقلة أقوى؟","Au milieu du mot":"في وسط الكلمة","À l'arrêt":"عند الوقف","Jamais":"أبدًا","À l'arrêt en fin de mot.":"عند الوقف في آخر الكلمة.",
+"Quelle lettre rebondit à l'arrêt sur أَحَدٌ ?":"أي حرف يُقلقل عند الوقف على «أَحَدٌ»؟","Le د porte la qalqalah.":"الدال فيها قلقلة.",
+"La lettre de qalqalah doit être…":"يجب أن يكون حرف القلقلة…","Sakin":"ساكنًا","Avec chadda uniquement":"مشددًا فقط","Toujours en début de mot":"دائمًا في أول الكلمة","Elle est sakin.":"يكون ساكنًا.",
+"Quelle lettre rebondit (qalqalah) à l'arrêt ?":"أي حرف يُقلقل عند الوقف؟",
+"Le ل du mot Allah après une kasra est…":"لام لفظ الجلالة بعد الكسر…","Épais":"مفخّمة","Fin":"مرقّقة","Après kasra : ترقيق.":"بعد الكسر: ترقيق.",
+"Le ل du mot Allah après fatha ou damma est…":"لام لفظ الجلالة بعد الفتح أو الضم…","Après fatha ou damma : تفخيم.":"بعد الفتح أو الضم: تفخيم.",
+"Le ر avec fatha ou damma est…":"الراء المفتوحة أو المضمومة…","Le ra voyellé fatha/damma est épais.":"الراء المفتوحة أو المضمومة مفخّمة.",
+"Le ر dans رِجَالٌ est…":"الراء في «رِجَالٌ»…","Il porte une kasra.":"لأنها مكسورة.",
+"Lam ou ra : épais ou fin ?":"اللام والراء: تفخيم أم ترقيق؟","قُلْ هُوَ ٱللَّهُ (ل)":"قُلْ هُوَ ٱللَّهُ (اللام)","لِلَّهِ (ل)":"لِلَّهِ (اللام)","رَبُّكَ (ر)":"رَبُّكَ (الراء)","رِجَالٌ (ر)":"رِجَالٌ (الراء)",
+"Que signifie le waqf ?":"ما معنى الوقف؟","Une prolongation":"مدّ","L'arrêt de la voix pour reprendre son souffle":"قطع الصوت عن الكلمة زمنًا يُتنفس فيه","Une fusion":"إدغام","C'est l'arrêt avec reprise du souffle.":"هو القطع مع التنفس.",
+"Que signifie ۚ ?":"ما معنى ۚ ؟","Arrêt permis":"وقف جائز","Ne pas s'arrêter":"لا يُوقف","Arrêt obligatoire":"وقف لازم","ج = جائز.":"الجيم = جائز.",
+"Que signifie ۙ (لا) ?":"ما معنى ۙ (لا)؟","« لا » : on ne s'arrête pas.":"«لا»: لا يُوقف عندها.",
+"Que signifie ۗ (صلى) ?":"ما معنى ۗ (صلى)؟","Enchaînement préférable":"الوصل أولى","Arrêt préférable":"وقف أولى",
+"Quelle est la signification du signe ?":"ما معنى العلامة؟"
+};
+const tr=s=>T[s]?`${s} <span class="arx" dir="rtl">${T[s]}</span>`:s;
+const tb=s=>T[s]?`${s}<span class="arb" dir="rtl">${T[s]}</span>`:s;
+const tp=s=>T[s]?`${s} / ${T[s]}`:s;
+const MSG=p=>p==100?"🌟 Excellent, ma cha Allah ! · ما شاء الله، ممتاز!":p>=60?"👍 Bien, relis les leçons ratées. · جيد، راجع الدروس التي أخطأت فيها.":"📖 Relis les leçons puis recommence. · راجع الدروس ثم أعد المحاولة.";
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=(k,v)=>{try{const o=+localStorage.getItem(k)||0;if(v>o)localStorage.setItem(k,v);return Math.max(o,v)}catch(e){return v}};
+const msg=p=>p==100?"🌟 Excellent, ma cha Allah !":p>=60?"👍 Bien, relis les leçons ratées.":"📖 Relis les leçons puis recommence.";
+function quiz(box,Q,key){
+ const qs=sh(Q);
+ box.innerHTML='<h3>📝 Test de connaissances du chapitre · <span dir="rtl">اختبار المعلومات في نهاية الباب</span></h3>'+qs.map((q,k)=>`<fieldset><legend>${k+1}. ${tb(q[0])}</legend>`+
+  sh(q[1].map((t,x)=>[t,x==q[2]])).map(o=>`<label><input type="radio" name="${key}_${k}" data-ok="${o[1]?1:0}"> ${tr(o[0])}</label>`).join('')+'<p class="why" hidden>'+tb(q[3])+'</p></fieldset>').join('')+
+  '<button class="go">Corriger · تصحيح</button><button class="alt rs">🔄 Recommencer · إعادة</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0,u=0;
+  box.querySelectorAll('fieldset').forEach(f=>{const c=f.querySelector('input:checked');
+   f.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ko'));
+   if(!c)u++;else if(c.dataset.ok=='1'){s++;c.parentNode.classList.add('ok')}else c.parentNode.classList.add('ko');
+   f.querySelector('[data-ok="1"]').parentNode.classList.add('ok');f.querySelector('.why').hidden=false});
+  const p=Math.round(s/qs.length*100),b=best(key,p);
+  box.querySelector('.sc').innerHTML=`Résultat / النتيجة : ${s} / ${qs.length} (${p} %) — ${MSG(p)}${u?` (${u} sans réponse / بلا جواب)`:''}<br><small>Meilleur score / أفضل نتيجة : ${b} %</small>`};
+ box.querySelector('.rs').onclick=()=>quiz(box,Q,key);
+}
+function exo(box,E){
+ const [t,o,it]=E,items=sh(it);
+ box.innerHTML=`<h3>✍️ Exercice de la leçon · <span dir="rtl">تمرين الدرس</span></h3><p>${tb(t)}</p>`+items.map(x=>`<div class="it" data-a="${x[1]}"><span>${tb(x[0])}</span><select><option value="">— choisir —</option>${o.map(v=>`<option value="${v}">${tp(v)}</option>`).join('')}</select></div>`).join('')+
+  '<button class="go">Corriger · تصحيح</button><button class="alt rs">🔄 Recommencer · إعادة</button><div class="sc"></div>';
+ box.querySelector('.go').onclick=()=>{let s=0;
+  box.querySelectorAll('.it').forEach(d=>{const v=d.querySelector('select').value;d.classList.remove('ok','ko');d.querySelector('em')?.remove();
+   if(v==d.dataset.a){s++;d.classList.add('ok')}else{d.classList.add('ko');d.insertAdjacentHTML('beforeend',`<em>Réponse / الجواب : ${tr(d.dataset.a)}</em>`)}});
+  const p=Math.round(s/items.length*100);
+  box.querySelector('.sc').textContent=`Résultat / النتيجة : ${s} / ${items.length} (${p} %) — ${MSG(p)}`};
+ box.querySelector('.rs').onclick=()=>exo(box,E);
+}
+let nav='',out='';
+C.forEach((c,i)=>{
+ nav+=`<a href="#c${i}">${i+1}. ${c[1]}</a>`;
+ out+=`<section id="c${i}"><h2><span>${i+1}</span><i>${c[1]}</i><b dir="rtl">${c[0]}</b></h2>`;
+ c[2].forEach((l,j)=>{
+  out+=`<article><h3>${i+1}.${j+1} ${l[0]} · <span dir="rtl">${l[1]}</span></h3><p class="ar" dir="rtl">${l[2]}</p><p class="fr">${l[3]}</p>`+
+  `<div class="tb"><button class="tts" data-c="${i}" data-l="${j}" data-k="ar">🔊 Écouter en arabe</button><button class="tts" data-c="${i}" data-l="${j}" data-k="fr">🔊 Écouter en français</button></div>`;
+  l[4].forEach(v=>{out+=`<div class="ex"><div class="v" dir="rtl">${v[2]} <small>﴿${v[0]}:${v[1]}﴾</small></div><audio controls preload="none" src="${A(v[0],v[1])}"></audio></div>`});
+  out+=`<div class="ex2" data-c="${i}" data-l="${j}"></div></article>`;
+ });
+ out+=`<div class="qz" data-c="${i}"></div></section>`;
+});
+document.getElementById('nav').innerHTML=nav;
+document.getElementById('app').innerHTML=out;
+document.querySelectorAll('.ex2').forEach(b=>exo(b,C[b.dataset.c][2][b.dataset.l][5]));
+document.querySelectorAll('.qz').forEach(b=>quiz(b,C[b.dataset.c][3],'fq'+b.dataset.c));
+if(!('speechSynthesis' in window))document.querySelectorAll('.tb').forEach(t=>t.remove());
+document.addEventListener('click',e=>{const b=e.target.closest('.tts');if(!b)return;
+ const l=C[b.dataset.c][2][b.dataset.l],ar=b.dataset.k=='ar',u=new SpeechSynthesisUtterance(ar?l[2]:l[3]);
+ u.lang=ar?'ar-SA':'fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institut islamique en ligne</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1b5e3b">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <b><img src="icone.png" alt="" width="40" height="40" onerror="this.onerror=null;this.src='logo.svg'"><span data-i="site"></span></b>
+  <nav>
+    <a href="#accueil" data-i="n1"></a><a href="#presentation" data-i="n2"></a><a href="#cours" data-i="n3"></a>
+    <button class="lang" type="button" id="bLang"></button>
+    <button class="btn" type="button" id="bReg1" data-i="reg"></button>
+  </nav>
+</header>
+
+<div class="hero" id="accueil">
+  <img class="herologo" src="icone.png" alt="" width="92" height="92" onerror="this.onerror=null;this.src='logo.svg'">
+  <h1 data-i="h1"></h1>
+  <p data-i="hp"></p>
+  <button class="btn" type="button" id="bReg2" data-i="regnow"></button>
+</div>
+
+<section id="presentation">
+  <h2 data-i="ptitle"></h2>
+  <div class="pres">
+    <div class="carte pc" style="--c:#1b5e3b"><div class="ico" aria-hidden="true">🎯</div><h3 data-i="p1t"></h3><p data-i="p1"></p></div>
+    <div class="carte pc" style="--c:#b45309"><div class="ico" aria-hidden="true">👳</div><h3 data-i="p2t"></h3><p data-i="p2"></p></div>
+    <div class="carte pc" style="--c:#1d4ed8"><div class="ico" aria-hidden="true">👥</div><h3 data-i="p3t"></h3><p data-i="p3"></p></div>
+    <div class="carte pc" style="--c:#9d174d"><div class="ico" aria-hidden="true">📈</div><h3 data-i="p4t"></h3><p data-i="p4"></p></div>
+  </div>
+</section>
+
+<section id="cours">
+  <h2 data-i="ctitle"></h2>
+  <p style="text-align:center;margin-top:-12px" data-i="csub"></p>
+  <div class="grille" id="grille"></div>
+  <div class="cta"><h3 data-i="ready"></h3><button class="btn vert" type="button" id="bReg3" data-i="reg"></button></div>
+</section>
+
+<footer data-i="foot"></footer>
+
+<!-- FENÊTRE D'INSCRIPTION -->
+<div id="fond" role="dialog" aria-modal="true" aria-labelledby="titreInsc">
+  <div class="modal">
+    <button class="fermer" type="button" id="bFermer" aria-label="×">×</button>
+    <h2 id="titreInsc" data-i="insc"></h2>
+    <form id="formInscription">
+      <fieldset>
+        <legend data-i="finfo"></legend>
+        <label for="nom" data-i="nom"></label><input type="text" id="nom" required>
+        <label for="prenom" data-i="prenom"></label><input type="text" id="prenom" required>
+        <label for="email" data-i="email"></label><input type="email" id="email" required>
+        <label for="tel" data-i="tel"></label><input type="tel" id="tel" required>
+        <label for="description" data-i="desc"></label><textarea id="description" rows="3"></textarea>
+      </fieldset>
+
+      <fieldset class="choix">
+        <legend data-i="fc"></legend>
+        <label class="toutes"><input type="checkbox" id="toutes"> <span data-i="all"></span></label>
+        <span id="casesMatieres"></span>
+      </fieldset>
+
+      <fieldset class="ligne">
+        <legend data-i="fform"></legend>
+        <label><input type="radio" name="formule" value="Cours individuel" required> <span data-i="ind"></span></label>
+        <label><input type="radio" name="formule" value="Petit groupe"> <span data-i="grp"></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i="fpay"></legend>
+        <label><input type="radio" name="paiement" value="Carte bancaire" required> <span data-i="card"></span></label>
+        <label><input type="radio" name="paiement" value="Code QR"> <span data-i="qr"></span></label>
+        <label><input type="radio" name="paiement" value="Demande de paiement"> <span data-i="dem"></span></label>
+        <div id="blocCarte" class="cache">
+          <p><em data-i="cardnote"></em></p>
+          <a class="lien" id="payBtn" target="_blank" rel="noopener" data-i="cardbtn"></a>
+          <p id="payNone"><em data-i="cardnone"></em></p>
+        </div>
+        <div id="blocQR" class="cache"><div class="qr">
+          <img src="qr.png" alt="QR" width="180" id="qrImg"><p id="qrNone" class="cache" data-i="qrnone"></p>
+        </div></div>
+        <div id="blocDemande" class="cache"><p><em data-i="demnote"></em></p></div>
+      </fieldset>
+
+      <input type="text" id="miel" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button type="submit" id="envoyer" data-i="send"></button>
+      <div id="message" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<script src="matieres.js"></script>
+<script>
+  // ====== À PERSONNALISER ======
+  var EMAIL = "institueislamiquetoure@gmail.com";  // adresse qui reçoit les inscriptions
+  var LIEN_PAIEMENT = "";                          // ex. "https://paypal.me/votrenom" (laisser vide tant qu'il n'est pas prêt)
+  // =============================
+
+  var T={
+  fr:{site:"Institut islamique en ligne",n1:"Accueil",n2:"Présentation",n3:"Cours",reg:"S’inscrire",regnow:"S’inscrire maintenant",sw:"العربية",
+   h1:"Apprenez le Coran et les sciences islamiques en ligne",hp:"Des cours en direct, en individuel ou en petit groupe, avec un enseignant expérimenté.",
+   ptitle:"Présentation de la plateforme",
+   p1t:"Notre mission",p1:"Rendre l’enseignement du Coran et des sciences islamiques accessible à tous, où que vous soyez, avec une pédagogie progressive et bienveillante.",
+   p2t:"L’enseignant",p2:"Mémorisateur du Coran, avec 10 ans d’expérience dans l’enseignement de la lecture, du tajwid, de la mémorisation et du tafsir.",
+   p3t:"Nos formules",p3:"Cours individuel : un suivi sur mesure, à votre rythme. Petit groupe : l’émulation d’un groupe réduit.",
+   p4t:"Suivi des progrès",p4:"Évaluation régulière : présence, mémorisation, révision et tajwid, pour voir l’évolution de chaque élève.",
+   ctitle:"Nos cours",csub:"Cliquez sur une matière pour voir son programme.",ready:"Prêt à commencer ?",
+   foot:"© Institut islamique en ligne · Tous droits réservés",
+   insc:"Inscription",finfo:"Vos informations",nom:"Nom",prenom:"Prénom",email:"Adresse email",tel:"Téléphone",desc:"Description (niveau, objectifs, remarques)",
+   fc:"Choix des cours",all:"Toutes les matières",fform:"Formule",ind:"Cours individuel",grp:"Petit groupe",
+   fpay:"Mode de paiement",card:"Carte bancaire",qr:"Scan de code QR avec le téléphone",dem:"Demande de paiement (je serai recontacté)",
+   cardnote:"Paiement sécurisé par PayPal ou Stripe : vous serez redirigé vers leur page. Ne saisissez jamais de numéro de carte sur ce site.",
+   cardbtn:"Payer par carte",cardnone:"Le paiement par carte sera bientôt disponible. Choisissez « Demande de paiement ».",
+   qrnone:"Votre code QR de paiement s’affichera ici.",demnote:"Envoyez votre demande : nous vous contacterons par email ou téléphone pour le paiement.",
+   send:"Envoyer mon inscription",need:"Veuillez choisir au moins une matière.",sending:"Envoi en cours...",
+   ok:function(p){return "Merci "+p+", votre inscription est bien reçue !"},fail:"Échec de l’envoi : réessayez."},
+  ar:{site:"المعهد الإسلامي عبر الإنترنت",n1:"الرئيسية",n2:"التقديم",n3:"الدروس",reg:"التسجيل",regnow:"سجّل الآن",sw:"Français",
+   h1:"تعلّم القرآن والعلوم الإسلامية عبر الإنترنت",hp:"دروس مباشرة، فردية أو في مجموعة صغيرة، مع معلّم ذي خبرة.",
+   ptitle:"تعريف بالمنصة",
+   p1t:"رسالتنا",p1:"تيسير تعليم القرآن والعلوم الإسلامية للجميع أينما كانوا، بمنهج تدريجي ورفيق.",
+   p2t:"المعلّم",p2:"حافظ للقرآن الكريم، له عشر سنوات من الخبرة في تعليم القراءة والتجويد والحفظ والتفسير.",
+   p3t:"صيغ الدراسة",p3:"درس فردي: متابعة خاصة وفق وتيرتك. مجموعة صغيرة: حماس المجموعة المصغّرة.",
+   p4t:"متابعة التقدم",p4:"تقييم منتظم: الحضور والحفظ والمراجعة والتجويد، لمعرفة تطور كل طالب.",
+   ctitle:"دروسنا",csub:"اضغط على مادة لعرض برنامجها.",ready:"هل أنت مستعد للبدء؟",
+   foot:"© المعهد الإسلامي عبر الإنترنت · جميع الحقوق محفوظة",
+   insc:"التسجيل",finfo:"بياناتك",nom:"اللقب",prenom:"الاسم",email:"البريد الإلكتروني",tel:"الهاتف",desc:"وصف (المستوى، الأهداف، ملاحظات)",
+   fc:"اختيار المواد",all:"جميع المواد",fform:"الصيغة",ind:"درس فردي",grp:"مجموعة صغيرة",
+   fpay:"طريقة الدفع",card:"بطاقة بنكية",qr:"مسح رمز QR بالهاتف",dem:"طلب دفع (سيتم الاتصال بي)",
+   cardnote:"دفع آمن عبر PayPal أو Stripe: ستُحوَّل إلى صفحتهم. لا تُدخل أبداً رقم بطاقتك في هذا الموقع.",
+   cardbtn:"الدفع بالبطاقة",cardnone:"الدفع بالبطاقة سيتوفر قريباً. اختر «طلب دفع».",
+   qrnone:"سيظهر هنا رمز QR الخاص بالدفع.",demnote:"أرسل طلبك: سنتصل بك عبر البريد أو الهاتف لترتيب الدفع.",
+   send:"إرسال التسجيل",need:"يرجى اختيار مادة واحدة على الأقل.",sending:"جارٍ الإرسال...",
+   ok:function(p){return "شكراً "+p+"، تم استلام تسجيلك!"},fail:"تعذّر الإرسال: أعد المحاولة."}};
+
+  var L="fr"; try{L=localStorage.getItem("lang")||"fr"}catch(e){}
+  if(!T[L])L="fr";
+  var $=function(id){return document.getElementById(id)};
+
+  // cartes des cours et cases à cocher, générées depuis matieres.js
+  $("grille").innerHTML=DATA.order.map(function(k){var m=DATA.m[k];
+    return '<a class="carte cours" style="--c:'+m.c1+';--c2:'+m.c2+'" href="'+k+'.html"><span class="ico" aria-hidden="true">'+m.ico+'</span><h3 data-m="'+k+'" data-f="nom"></h3><span data-m="'+k+'" data-f="desc"></span></a>'}).join("");
+  $("casesMatieres").innerHTML=DATA.order.map(function(k){
+    return '<label><input type="checkbox" class="matiere" value="'+DATA.m[k].fr.nom+'"> <span data-m="'+k+'" data-f="nom"></span></label>'}).join("");
+
+  function applyLang(){
+    var t=T[L],h=document.documentElement;
+    h.lang=L;h.dir=L==="ar"?"rtl":"ltr";document.title=t.site;
+    document.querySelectorAll("[data-i]").forEach(function(e){var v=t[e.getAttribute("data-i")];if(typeof v==="string")e.textContent=v});
+    document.querySelectorAll("[data-m]").forEach(function(e){e.textContent=DATA.m[e.getAttribute("data-m")][L][e.getAttribute("data-f")]});
+    $("bLang").textContent=t.sw;
+  }
+  $("bLang").onclick=function(){L=L==="fr"?"ar":"fr";try{localStorage.setItem("lang",L)}catch(e){}applyLang()};
+
+  // fenêtre d'inscription
+  var fond=$("fond");
+  function ouvrir(){fond.classList.add("ouvert");document.body.style.overflow="hidden"}
+  function fermer(){fond.classList.remove("ouvert");document.body.style.overflow=""}
+  ["bReg1","bReg2","bReg3"].forEach(function(i){$(i).onclick=ouvrir});
+  $("bFermer").onclick=fermer;
+  fond.addEventListener("click",function(e){if(e.target===fond)fermer()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")fermer()});
+  if(location.hash==="#inscription")ouvrir();
+  window.addEventListener("hashchange",function(){if(location.hash==="#inscription")ouvrir()});
+
+  // « Toutes les matières »
+  var toutes=$("toutes"),cases=document.querySelectorAll(".matiere");
+  toutes.onchange=function(){cases.forEach(function(c){c.checked=toutes.checked})};
+  cases.forEach(function(c){c.onchange=function(){toutes.checked=Array.from(cases).every(function(x){return x.checked})}});
+
+  // modes de paiement
+  var blocs={"Carte bancaire":"blocCarte","Code QR":"blocQR","Demande de paiement":"blocDemande"};
+  document.querySelectorAll('input[name="paiement"]').forEach(function(r){r.onchange=function(){
+    Object.keys(blocs).forEach(function(k){$(blocs[k]).classList.toggle("cache",k!==r.value)})}});
+  if(/^https:\/\//.test(LIEN_PAIEMENT)){$("payBtn").href=LIEN_PAIEMENT;$("payNone").classList.add("cache")}else{$("payBtn").classList.add("cache")}
+  $("qrImg").onerror=function(){this.classList.add("cache");$("qrNone").classList.remove("cache")};
+
+  // envoi
+  $("formInscription").addEventListener("submit",function(e){
+    e.preventDefault();
+    var t=T[L],form=e.target,msg=$("message"),btn=$("envoyer");
+    var choisies=Array.from(cases).filter(function(c){return c.checked}).map(function(c){return c.value});
+    if(!choisies.length){msg.textContent=t.need;msg.className="erreur";return}
+    var prenom=$("prenom").value;
+    var data={_subject:"Nouvelle inscription - "+prenom,_template:"table",_honey:$("miel").value,
+      nom:$("nom").value,prenom:prenom,email:$("email").value,telephone:$("tel").value,description:$("description").value,
+      cours:choisies.join(", "),formule:document.querySelector('input[name="formule"]:checked').value,
+      paiement:document.querySelector('input[name="paiement"]:checked').value};
+    btn.disabled=true;msg.className="";msg.textContent=t.sending;
+    fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(res){
+        if(res.success!=="true"&&res.success!==true)throw new Error("fail");
+        msg.textContent=t.ok(prenom);form.reset();
+        Object.keys(blocs).forEach(function(k){$(blocs[k]).classList.add("cache")});
+      })
+      .catch(function(){msg.textContent=t.fail;msg.className="erreur"})
+      .finally(function(){btn.disabled=false});
+  });
+
+  applyLang();
+</script>
+</body>
+</html>
